@@ -1,0 +1,48 @@
+{
+  "seed": 20260904,
+  "config": {
+    "arm": "local_level",
+    "panels": [
+      "m5"
+    ],
+    "no_donors": false,
+    "n_pre": 180,
+    "n_post": 28,
+    "n_donors": 30,
+    "n_reps": 10,
+    "tau": 0.1,
+    "effect_shape": "step",
+    "alpha": 0.05,
+    "draws": 400,
+    "tune": 400,
+    "chains": 2,
+    "target_accept": 0.9,
+    "ar_order": 5,
+    "level_prior_scale": 0.1,
+    "seed": 20260904,
+    "tag": "probe_m5"
+  },
+  "summary": [
+    {
+      "panel": "m5",
+      "arm": "local_level",
+      "donors": true,
+      "tau": 0.1,
+      "n_reps": 10,
+      "reject_rate": 0.2,
+      "fpr": 0.2,
+      "coverage_of_true": 1.0,
+      "mean_att_true": 0.09531017980432496,
+      "mean_att_error": -0.1052577815971784,
+      "mean_se": 0.16528205001002103,
+      "mean_ci_width": 0.6596079732157194,
+      "p90_abs_effect_pct": 17.040044360017482,
+      "median_abs_effect_pct": 7.296460017766821,
+      "runtime_sec": 393,
+      "mean_smoothing_alpha": 0.18230682570098863,
+      "mean_divergences": 0.8,
+      "pct_att_rhat_ok": 1.0,
+      "median_att_ess": 772.466091656515
+    }
+  ]
+}

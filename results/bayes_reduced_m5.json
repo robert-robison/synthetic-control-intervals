@@ -1,0 +1,40 @@
+{
+  "seed": 20260904,
+  "config": {
+    "arm": "reduced",
+    "panels": [
+      "m5"
+    ],
+    "no_donors": false,
+    "n_pre": 180,
+    "n_post": 28,
+    "n_donors": 30,
+    "n_reps": 500,
+    "alpha": 0.05,
+    "draws": 400,
+    "tune": 400,
+    "chains": 2,
+    "target_accept": 0.9,
+    "ar_order": 5,
+    "level_prior_scale": 0.1,
+    "seed": 20260904,
+    "tag": "m5"
+  },
+  "summary": [
+    {
+      "panel": "m5",
+      "arm": "reduced",
+      "donors": true,
+      "n_reps": 500,
+      "fpr": 0.002,
+      "mean_se": 0.22091442792216004,
+      "mean_ci_width": 0.8497739329524855,
+      "p90_abs_effect_pct": 17.68491779079,
+      "median_abs_effect_pct": 6.131413314372099,
+      "runtime_sec": 13714,
+      "mean_divergences": 0.046,
+      "pct_att_rhat_ok": 0.998,
+      "median_att_ess": 612.3821950331686
+    }
+  ]
+}

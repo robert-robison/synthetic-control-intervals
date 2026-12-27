@@ -1,0 +1,114 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        100
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "m5"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 56,
+        "n_donors": 10000,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 100,
+        "tag": "m5-D56-dall-t1.part0-100"
+      },
+      "summary": [
+        {
+          "panel": "m5",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.03,
+          "fpr": 0.03,
+          "coverage_of_true": 0.97,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.0012347431376915163,
+          "mean_se": 0.1396993795878526,
+          "mean_ci_width": 0.5559311607732116,
+          "p90_abs_effect_pct": 16.683245978638574,
+          "median_abs_effect_pct": 6.921959011307578,
+          "runtime_sec": 7895,
+          "mean_smoothing_alpha": 0.17874939816164748,
+          "mean_divergences": 3.58,
+          "pct_att_rhat_ok": 0.97,
+          "median_att_ess": 797.6736333314665
+        }
+      ]
+    },
+    {
+      "reps": [
+        100,
+        200
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "m5"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 56,
+        "n_donors": 10000,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 100,
+        "rep_stop": 200,
+        "tag": "m5-D56-dall-t1.part100-200"
+      },
+      "summary": [
+        {
+          "panel": "m5",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.01,
+          "fpr": 0.01,
+          "coverage_of_true": 0.99,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.024310710694705837,
+          "mean_se": 0.166473558798177,
+          "mean_ci_width": 0.6626541148855971,
+          "p90_abs_effect_pct": 19.543992362517148,
+          "median_abs_effect_pct": 6.207806522747897,
+          "runtime_sec": 7789,
+          "mean_smoothing_alpha": 0.21110039631434901,
+          "mean_divergences": 2.27,
+          "pct_att_rhat_ok": 0.99,
+          "median_att_ess": 819.7659547269247
+        }
+      ]
+    }
+  ]
+}

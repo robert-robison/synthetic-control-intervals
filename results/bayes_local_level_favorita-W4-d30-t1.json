@@ -1,0 +1,114 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        100
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "favorita@W"
+        ],
+        "no_donors": false,
+        "n_pre": 26,
+        "n_post": 4,
+        "n_donors": 30,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 100,
+        "tag": "favorita-W4-d30-t1.part0-100"
+      },
+      "summary": [
+        {
+          "panel": "favorita@W",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.05,
+          "fpr": 0.05,
+          "coverage_of_true": 0.95,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.0033255508399397315,
+          "mean_se": 0.04906650516651256,
+          "mean_ci_width": 0.19301659939208626,
+          "p90_abs_effect_pct": 8.71317615931071,
+          "median_abs_effect_pct": 2.971476528453907,
+          "runtime_sec": 4502,
+          "mean_smoothing_alpha": 0.2681765566810072,
+          "mean_divergences": 8.72,
+          "pct_att_rhat_ok": 0.98,
+          "median_att_ess": 764.9384761929433
+        }
+      ]
+    },
+    {
+      "reps": [
+        100,
+        200
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "favorita@W"
+        ],
+        "no_donors": false,
+        "n_pre": 26,
+        "n_post": 4,
+        "n_donors": 30,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 100,
+        "rep_stop": 200,
+        "tag": "favorita-W4-d30-t1.part100-200"
+      },
+      "summary": [
+        {
+          "panel": "favorita@W",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.11,
+          "fpr": 0.11,
+          "coverage_of_true": 0.89,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.008656311694354529,
+          "mean_se": 0.04515015464412512,
+          "mean_ci_width": 0.1782543716994016,
+          "p90_abs_effect_pct": 8.072839455883091,
+          "median_abs_effect_pct": 3.244592577522848,
+          "runtime_sec": 4555,
+          "mean_smoothing_alpha": 0.27567837706039855,
+          "mean_divergences": 13.75,
+          "pct_att_rhat_ok": 0.99,
+          "median_att_ess": 767.3655687514224
+        }
+      ]
+    }
+  ]
+}

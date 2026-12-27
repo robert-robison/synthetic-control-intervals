@@ -1,0 +1,59 @@
+{
+  "panel": {
+    "panel": "eia930",
+    "outcome": "demand_mwh",
+    "n_units": 32,
+    "n_periods": 1461,
+    "start": "2016-01-01",
+    "end": "2019-12-31",
+    "pct_missing": 0.0,
+    "pct_nonpositive": 0.0
+  },
+  "config": {
+    "n_pre": 180,
+    "n_post": 28,
+    "n_donors": 30,
+    "n_treated": 3,
+    "scale": "log",
+    "tau": 0.0,
+    "effect_shape": "step",
+    "tau_het_sd": 0.0,
+    "n_reps": 500,
+    "alpha": 0.05,
+    "rank_inference": true
+  },
+  "seed": 20260904,
+  "estimator": "nnls",
+  "fingerprint": {
+    "panel": "eia930",
+    "n_units": 32,
+    "n_periods": 1461,
+    "mean_pairwise_corr": 0.3022111282789885,
+    "pc1_share": 0.413538778510175,
+    "size_dispersion": 1.6938299369921146,
+    "unit_noise_sd": 0.16465164018154405,
+    "variance_ratio_28": 19.554015979191263,
+    "pre_gap_ar1": 0.48874208842051414,
+    "post_gap_ar1": 0.4947918586963281,
+    "ar1_whitening": 0.006049770275813937,
+    "tail_ratio_p99_p50": 11.981588693224804,
+    "p90_abs_effect_pct": 7.277345500496406
+  },
+  "summary": {
+    "n_reps": 500,
+    "alpha": 0.05,
+    "fpr_pre_period_se": 0.674,
+    "mean_abs_effect_pct": 3.5622909463687704,
+    "median_abs_effect_pct": 2.0982496806820965,
+    "mean_pre_fit_ratio": 0.4159268814334212,
+    "mean_n_active_donors": 9.622,
+    "mean_se_pct_points": 0.8271180028979436,
+    "fpr_ci95": [
+      0.6329124905013702,
+      0.7150875094986299
+    ],
+    "fpr_block_se": 0.322,
+    "fpr_rank_test": 0.056
+  },
+  "runtime_sec": 2086.6
+}

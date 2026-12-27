@@ -1,0 +1,114 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        100
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "rossmann@W"
+        ],
+        "no_donors": false,
+        "n_pre": 26,
+        "n_post": 4,
+        "n_donors": 30,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 100,
+        "tag": "rossmann-W4-d30-t1.part0-100"
+      },
+      "summary": [
+        {
+          "panel": "rossmann@W",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.06,
+          "fpr": 0.06,
+          "coverage_of_true": 0.94,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.00025932783329440863,
+          "mean_se": 0.048051770033051576,
+          "mean_ci_width": 0.18946397180165264,
+          "p90_abs_effect_pct": 8.06474792452823,
+          "median_abs_effect_pct": 3.0016530323995605,
+          "runtime_sec": 3144,
+          "mean_smoothing_alpha": 0.23434272897503092,
+          "mean_divergences": 6.26,
+          "pct_att_rhat_ok": 0.99,
+          "median_att_ess": 778.8184026797721
+        }
+      ]
+    },
+    {
+      "reps": [
+        100,
+        200
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "rossmann@W"
+        ],
+        "no_donors": false,
+        "n_pre": 26,
+        "n_post": 4,
+        "n_donors": 30,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 100,
+        "rep_stop": 200,
+        "tag": "rossmann-W4-d30-t1.part100-200"
+      },
+      "summary": [
+        {
+          "panel": "rossmann@W",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.01,
+          "fpr": 0.01,
+          "coverage_of_true": 0.99,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.0009488077514031659,
+          "mean_se": 0.04600144292659496,
+          "mean_ci_width": 0.18227057842876115,
+          "p90_abs_effect_pct": 6.105180532787978,
+          "median_abs_effect_pct": 1.813558815114436,
+          "runtime_sec": 2636,
+          "mean_smoothing_alpha": 0.24663820575681716,
+          "mean_divergences": 7.33,
+          "pct_att_rhat_ok": 0.99,
+          "median_att_ess": 782.8969812321263
+        }
+      ]
+    }
+  ]
+}

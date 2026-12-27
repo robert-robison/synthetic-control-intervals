@@ -1,0 +1,41 @@
+[project]
+name = "scpanel"
+version = "0.1.0"
+description = "Calibration of synthetic control inference on real panels"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "pyarrow>=16",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+# Kept out of the core deps on purpose: causalpy pulls pymc/pytensor/arviz, and
+# the fast NNLS path must stay installable without them.
+causalpy = ["causalpy>=0.9", "numba!=0.63.0b1"]
+kaggle = ["kaggle>=1.6"]
+# Figures (paper/make_assets.py, scripts/plot_*) and the state-space
+# check in scripts/run_gap_model_test_fitted.py.
+analysis = ["matplotlib>=3.8", "statsmodels>=0.14"]
+# The scpi comparator (scripts/run_scpi.py), pinned to the version in the paper.
+scpi = ["scpi-pkg==4.0.0"]
+# Google's Matched Markets is not on PyPI; install from the repo. Used only by
+# scripts/run_matched_markets.py.
+matched-markets = ["matched-markets @ git+https://github.com/google/matched_markets.git"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scpanel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: MCMC-backed tests; deselect with -m 'not slow'"]
+
+# matched-markets is a git dependency; hatchling refuses those unless allowed.
+[tool.hatch.metadata]
+allow-direct-references = true

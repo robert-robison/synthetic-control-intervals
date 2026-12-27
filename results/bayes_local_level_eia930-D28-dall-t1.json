@@ -1,0 +1,114 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        100
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "eia930"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 10000,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 100,
+        "tag": "eia930-D28-dall-t1.part0-100"
+      },
+      "summary": [
+        {
+          "panel": "eia930",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.03,
+          "fpr": 0.03,
+          "coverage_of_true": 0.97,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.0077055285266310935,
+          "mean_se": 0.09110584646074982,
+          "mean_ci_width": 0.3564416677989265,
+          "p90_abs_effect_pct": 8.593960701009339,
+          "median_abs_effect_pct": 2.5534362745453683,
+          "runtime_sec": 17426,
+          "mean_smoothing_alpha": 0.7007144891329382,
+          "mean_divergences": 108.6,
+          "pct_att_rhat_ok": 0.91,
+          "median_att_ess": 756.4238493465823
+        }
+      ]
+    },
+    {
+      "reps": [
+        100,
+        200
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "eia930"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 10000,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 100,
+        "rep_stop": 200,
+        "tag": "eia930-D28-dall-t1.part100-200"
+      },
+      "summary": [
+        {
+          "panel": "eia930",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.02,
+          "fpr": 0.02,
+          "coverage_of_true": 0.98,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.007154645369824837,
+          "mean_se": 0.09793061678824205,
+          "mean_ci_width": 0.38344670844585055,
+          "p90_abs_effect_pct": 9.92848705469704,
+          "median_abs_effect_pct": 3.4170905688988156,
+          "runtime_sec": 20461,
+          "mean_smoothing_alpha": 0.663753604307386,
+          "mean_divergences": 71.6,
+          "pct_att_rhat_ok": 0.97,
+          "median_att_ess": 768.9115209839307
+        }
+      ]
+    }
+  ]
+}

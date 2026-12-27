@@ -1,0 +1,48 @@
+{
+  "seed": 20260904,
+  "config": {
+    "arm": "local_level",
+    "panels": [
+      "eia930"
+    ],
+    "no_donors": false,
+    "n_pre": 180,
+    "n_post": 28,
+    "n_donors": 30,
+    "n_reps": 10,
+    "tau": 0.0,
+    "effect_shape": "step",
+    "alpha": 0.05,
+    "draws": 400,
+    "tune": 400,
+    "chains": 2,
+    "target_accept": 0.9,
+    "ar_order": 5,
+    "level_prior_scale": 0.1,
+    "seed": 20260904,
+    "tag": "probe_eia930"
+  },
+  "summary": [
+    {
+      "panel": "eia930",
+      "arm": "local_level",
+      "donors": true,
+      "tau": 0.0,
+      "n_reps": 10,
+      "reject_rate": 0.0,
+      "fpr": 0.0,
+      "coverage_of_true": 1.0,
+      "mean_att_true": 0.0,
+      "mean_att_error": 0.004596226872755465,
+      "mean_se": 0.0894052013825452,
+      "mean_ci_width": 0.3551513826509909,
+      "p90_abs_effect_pct": 6.063470611374453,
+      "median_abs_effect_pct": 4.602224439305294,
+      "runtime_sec": 736,
+      "mean_smoothing_alpha": 0.7009476703114925,
+      "mean_divergences": 180.0,
+      "pct_att_rhat_ok": 0.8,
+      "median_att_ess": 768.7742481838627
+    }
+  ]
+}

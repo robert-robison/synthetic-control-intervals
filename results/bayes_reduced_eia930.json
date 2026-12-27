@@ -1,0 +1,40 @@
+{
+  "seed": 20260904,
+  "config": {
+    "arm": "reduced",
+    "panels": [
+      "eia930"
+    ],
+    "no_donors": false,
+    "n_pre": 180,
+    "n_post": 28,
+    "n_donors": 30,
+    "n_reps": 500,
+    "alpha": 0.05,
+    "draws": 400,
+    "tune": 400,
+    "chains": 2,
+    "target_accept": 0.9,
+    "ar_order": 5,
+    "level_prior_scale": 0.1,
+    "seed": 20260904,
+    "tag": "eia930"
+  },
+  "summary": [
+    {
+      "panel": "eia930",
+      "arm": "reduced",
+      "donors": true,
+      "n_reps": 500,
+      "fpr": 0.018,
+      "mean_se": 0.09753654977637742,
+      "mean_ci_width": 0.37651020570493277,
+      "p90_abs_effect_pct": 9.318591669727427,
+      "median_abs_effect_pct": 2.8432945015272573,
+      "runtime_sec": 13906,
+      "mean_divergences": 0.126,
+      "pct_att_rhat_ok": 1.0,
+      "median_att_ess": 609.8452067996775
+    }
+  ]
+}

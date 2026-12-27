@@ -1,0 +1,114 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        100
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "rossmann"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 200,
+        "n_treated": 3,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 100,
+        "tag": "rossmann-D28-dall-t3.part0-100"
+      },
+      "summary": [
+        {
+          "panel": "rossmann",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.02,
+          "fpr": 0.02,
+          "coverage_of_true": 0.98,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.0029583710526536796,
+          "mean_se": 0.03826765376872396,
+          "mean_ci_width": 0.15188225328468652,
+          "p90_abs_effect_pct": 4.0782294471231415,
+          "median_abs_effect_pct": 1.7208895571357616,
+          "runtime_sec": 7733,
+          "mean_smoothing_alpha": 0.1769473172232079,
+          "mean_divergences": 9.16,
+          "pct_att_rhat_ok": 0.97,
+          "median_att_ess": 810.930518008088
+        }
+      ]
+    },
+    {
+      "reps": [
+        100,
+        200
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "rossmann"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 200,
+        "n_treated": 3,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 100,
+        "rep_stop": 200,
+        "tag": "rossmann-D28-dall-t3.part100-200"
+      },
+      "summary": [
+        {
+          "panel": "rossmann",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.05,
+          "fpr": 0.05,
+          "coverage_of_true": 0.95,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.000445460918546948,
+          "mean_se": 0.04420852978153567,
+          "mean_ci_width": 0.1755478703220496,
+          "p90_abs_effect_pct": 3.765525110401452,
+          "median_abs_effect_pct": 1.3759374091606216,
+          "runtime_sec": 7395,
+          "mean_smoothing_alpha": 0.20221109149549885,
+          "mean_divergences": 10.69,
+          "pct_att_rhat_ok": 0.94,
+          "median_att_ess": 799.1463088992527
+        }
+      ]
+    }
+  ]
+}

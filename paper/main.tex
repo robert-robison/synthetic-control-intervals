@@ -1,0 +1,591 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,natbib,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{adjustbox}
+\captionsetup{font=small,labelfont=bf}
+\bibliographystyle{plainnat}
+\setlength{\bibsep}{2pt}
+\emergencystretch=1em
+
+% Every number quoted in the text comes from results/ via paper/make_assets.py.
+\input{generated/numbers.tex}
+
+% Drafting aid: wrap anything still to be decided in \todo{...}.
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\title{\textbf{Synthetic Control Intervals Are Too Narrow:
+Auditing Open-Source Packages Using Real Data}}
+\author{Robert Robison\\[2pt]\normalsize Independent Researcher}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+\noindent The synthetic control method is a common way of estimating treatment effects in settings where user-level randomization is infeasible.
+We audit the calibration of four commonly used packages, and find all of them to be miscalibrated with their default parameters.
+We analyze how often each reports a significant effect in placebo experiments where the true effect is zero.
+Each experiment uses real data from one of five real datasets, a randomly chosen treated unit, and a random 208-day time window.
+No treatment is applied.
+CausalPy, Google's Matched Markets, CausalImpact, and GeoLift reject the true null \defaultsLo--\defaultsHi\% of the time.
+The main reason for the over-rejection is that the residual between a treated unit and its synthetic control drifts, meaning it wanders persistently instead of fluctuating around a fixed level.
+As a result, residuals are more likely to share the same sign across the post-period, making them less likely to cancel out when averaged.
+The default intervals either treat residuals as independent or leave out observation noise entirely.
+We find in-sample residual-based corrections to be only partial fixes.
+CausalImpact with \texttt{prior.level.sd} raised from \texttt{0.01} to \texttt{0.1} does not over-reject.
+A custom local-level forecast interval and Abadie's unit permutation also don't have an FPR significantly greater than 5\% on any of the datasets we tested.
+Modifying GeoLift to use block conformal is much closer to being calibrated, at about two points above 5\%.
+We also test more principled alternatives, \texttt{scpi} and the Chernozhukov--W\"uthrich--Zhu $t$-test, and find they mostly control false positives but are no more precise.
+These results hold when varying test length, donor-pool size, and the number of treated geographies.
+However, when using weekly data, the fixed drift prior that works on daily data is no longer calibrated.
+There is a tradeoff between calibration and the minimum detectable effect (MDE).
+The procedures that control false positives have MDEs of roughly \calibMdeLo--\calibMdeHi\%, while three of the four package defaults have MDEs of \claimMdeLo--\claimMdeHi\%.
+Using open-source defaults therefore leads to running underpowered experiments that often claim a significant result when there isn't one.
+We recommend using placebo backtests on the relevant data, both to identify calibrated methods and to plan experiments using their true detectable lift.
+
+
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+
+When user-level randomization isn't possible, a common way to estimate the effect of an advertising campaign or a policy is to treat one or more geographic markets and build a counterfactual from untreated ones \citep{vaver2011geo,kerman2017tbr,brodersen2015causalimpact}.
+Synthetic control methods \citep{abadie2010synthetic,abadie2021using} are the most common way to build that counterfactual.
+Some of the most widely used open-source packages for synthetic control methods are Meta's GeoLift \citep{geolift}, Google's CausalImpact \citep{brodersen2015causalimpact} and Matched Markets \citep{matchedmarkets}, and PyMC Labs' CausalPy \citep{causalpy}.
+Each implementation reports an effect estimate and interval.
+The interval is the driving factor in deciding if a campaign worked or not.
+
+A false positive from one of these intervals can have serious consequences.
+It could lead to the renewal of a campaign that actually did nothing, taking budget from other initiatives.
+Future campaigns and tests might be planned around an effect that was never there in the first place.
+An interval is only useful if it can be shown it won't produce false positives above the nominal rate.
+For these packages, that has not been measured on real data.
+
+Synthetic control research has progressed significantly in the last few years.
+\citet{chernozhukov2021conformal} provide conformal tests that are valid when treated unit residuals are both stationary and weakly dependent.
+\citet{cattaneo2021prediction} propose prediction intervals that account for both the uncertainty in the estimated weights and the treated unit's own post-period noise.
+\citet{chernozhukov2025ttest} propose a $t$-test designed to stay valid with non-stationary data (Section~\ref{sec:related}).
+However, the four packages we study here have less robust default intervals.
+\citet{recast2025} benchmarks these same four packages with simulated data.
+However, the simulations are configured such that all the trend and seasonality effects move together across geographies.
+The only geography-specific persistence is stationary AR(1) noise.
+With that setup, it's expected that a block standard error would recover most excess false positives (Appendix~\ref{app:synthetic}).
+But real data behaves differently, as this study demonstrates: the gap between a treated unit and its synthetic control drifts, which a block correction does not account for.
+There is a precedent in the difference-in-differences literature.
+Conventional standard errors used to be routine until \citet{bertrand2004trust} found up to 45\% of placebo laws in the Current Population Survey had a significant effect, due to the outcomes being serially correlated.
+
+We run a similar test here for synthetic control methods.
+We run thousands of placebo experiments using data from retail sales, electricity demand and transit ridership.
+For each experiment, we randomly select a treated unit, many donors, and a random time window.
+No adjustment or treatment is added, meaning we know the true effect is zero, and that every reported significant effect is a false positive.
+
+The four packages have false positive rates (FPRs) of \defaultsLo--\defaultsHi\%.
+A calibrated method would have an FPR of 5\%, since these are placebo experiments.
+The primary mechanism is a simple one: the residuals between a treated unit and its synthetic control drift across all datasets we studied, which none of the default methods account for.
+We think of these residuals as having two components.
+Noise is unpredictable day-level error which is independent from one day to the next, and partially cancels out when averaged across the entire post-period.
+Drift is error with a slow-moving offset, meaning once the residual moves away from zero, it tends to stay away, similar to a random walk.
+Averaging over days does not cancel out drift the way it does noise.
+Drift is not a trend, which would move in a predictable direction and therefore be modelable, and it is not a short-lived correlation, which a block correction would largely fix (Appendix~\ref{app:synthetic}).
+There are several ways to resolve this, a couple of which are parameter changes.
+CausalImpact's documentation calls its default level prior ``a typical choice for well-behaved and stable datasets'' and advises that ``when in doubt, a safer option is to use 0.1'' \citep{causalimpactdocs}.
+GeoLift's \texttt{block} option implements moving-block permutations prescribed by \citet{chernozhukov2021conformal} for serially dependent residuals.
+
+We contribute four things:
+\begin{enumerate}
+\item \textbf{Default implementations have high FPRs on real data.} This holds across all five datasets, all four packages, and for three additional corrections built from residuals (Section~\ref{sec:defaults}).
+\item \textbf{Calibrated methods are less precise.} Procedures that control false positives need lifts that are roughly \calibMdeLo--\calibMdeHi\% to detect an effect, where three of the four packages claim \claimMdeLo--\claimMdeHi\% (Section~\ref{sec:fixes}).
+  We also run \texttt{scpi} \citep{cattaneo2025scpi} and the $t$-test of \citet{chernozhukov2025ttest}, and neither is more precise.
+\item \textbf{The cause is drift} (Section~\ref{sec:why}).
+  Methods that don't account for drift in the treated unit residual consistently have high FPRs.
+  Additionally, aggregating removes noise, but not drift, which explains why the issue gets worse with longer tests and weekly aggregation.
+  
+\item \textbf{The findings hold across designs.} We vary test length, data granularity, donor-pool size and the number of treated geographies (Section~\ref{sec:sweep}).
+  The one change that broke the calibrated methods was aggregating to the weekly level, where fixed drift priors were no longer sufficient.
+\end{enumerate}
+Section~\ref{sec:practice} adapts these results into practitioner advice.
+
+\paragraph{Scope.}
+While we frame this around geo experiments, since that is the context these packages are typically used in, the results are applicable to synthetic control usage generally.
+This includes other applications like store-level interventions, new product launches, and changes to pricing.
+The mechanism itself applies anytime an out-of-sample residual with drift is averaged across multiple periods.
+We do not test the classic comparative case study here \citep{abadie2010synthetic,abadie2021using}.
+The dynamics of noise and drift may differ in their study, and Abadie's permutation test behaves well in our results.
+
+% =====================================================================
+\section{Background and related work}\label{sec:related}
+% =====================================================================
+
+\paragraph{Inference for synthetic control methods.}
+\citet{abadie2010synthetic} propose a permutation test to estimate a distribution of placebo effects by iteratively treating each donor as the treated unit.
+It's an effective method, but its resolution is limited by how many donor units there are.
+\citet{lei2024refined} address this limitation.
+\citet{chernozhukov2021conformal} also use permutation, but on time, not units.
+They use moving block permutations, which work for stationary and weakly dependent residuals, but fail when strong drift is present.
+\citet{cattaneo2021prediction} propose prediction intervals that account for the uncertainty in estimated weights and the unobservable post-period error.
+\citet{cattaneo2025staggered} extend these to handle multiple treated units with staggered adoption, nonlinear weight constraints, and simultaneous coverage across the entire post-period.
+Most relevant to this study, they also provide a method for estimating an interval for a treated unit's effect averaged across the post-period, with a bound on the post-period noise that is guaranteed to hold under any kind of serial dependence.
+Methods from both papers are implemented in \texttt{scpi} \citep{cattaneo2025scpi}.
+\citet{chernozhukov2025ttest} propose iteratively refitting on different parts of the pre-period data, using the out-of-sample pre-period data to correct for bias.
+\citet{li2020average} finds confidence intervals for the average treatment effect in the situation where both pre- and post-periods are long.
+\citet{masini2021counterfactual} extend this inference by allowing for trends and random walks, but the treated unit and donors must be cointegrated.
+\citet{ferman2021imperfect} demonstrate that with imperfect pre-treatment fit, the synthetic control estimator is generally biased to some degree.
+\citet{shen2023same} analyze both approaches for estimating treatment effects in this setting: time-series (synthetic control methods) and cross-sectional.
+They show that the sources of uncertainty differ for the two, meaning the naive approach of just one or the other tends to underestimate the total uncertainty in the process.
+Finally, \citet{menchetti2023carima} use only ARIMA models to build a counterfactual.
+
+\paragraph{Evaluations.}
+\citet{recast2025} is the most similar previous work.
+They run a simulation study on the same open-source packages using simulated datasets.
+They configure their simulations to enforce trend and seasonality effects moving together across geographies.
+The only geography-specific effect is stationary AR(1) noise with $\rho = 0.3$.
+Their study has CausalImpact rejecting about 28\% of true nulls and GeoLift near nominal.
+GeoLift is notably not run with its defaults, however.
+It is run with block conformal inference and an augmented ridge model.
+\citet{almeida2025variances} compare different uncertainty quantification approaches on various causal methods using simulated data.
+They find 87--95\% coverage when using a single treated period.
+It is expected that a single period would show lower FPRs than the multi-period windows our experiments use, when drift is the primary cause of the over-rejection.
+In this study, we use real datasets, run each package using its defaults, and compare using identical windows.
+
+Additionally, we diagnose the cause of miscalibration for each package, resolve when possible using available parameters, and propose both other calibrated methods and placebo backtests on the planned design to verify calibration before running an experiment.
+
+% =====================================================================
+\section{Design}\label{sec:design}
+% =====================================================================
+
+\paragraph{Placebo experiments.}
+We run experiments testing several methods against five real datasets.
+Each run takes a random window from one of the datasets, selects a random unit to use as the treatment, and selects 30 random donors.
+The window is a 180-day pre-period and 28-day post-period.
+The data is not modified, so the true treatment effect is zero.
+We use 95\% intervals, so a calibrated method would only conclude the treatment effect is significant 5\% of the time.
+We use the same window, treated unit, and 30-member donor pool for each iteration across all tested methods.
+We transform the target variable to the log scale, making effects multiplicative, as we expect them to be proportional in this setting.
+Each method has 500 replicates per dataset.
+
+\paragraph{Datasets.}
+Table~\ref{tab:panels} lists the five datasets, some statistics, and how we filter them.
+They are store-level sales from Ecuadorian grocery chain Corporaci\'on Favorita \citep{favorita}, store-department-level sales from the M5 competition \citep{makridakis2022m5}, electricity demand from EIA-930 \citep{pudl}, Chicago Transit Authority (CTA) rail station entries \citep{ctaridership}, and store-level sales from Rossmann \citep{rossmann}.
+CTA and Rossmann were added after the study was developed and run on the other three sources.
+They therefore serve as a kind of holdout set.
+We preregistered what analyses we were going to run and our predictions for those analyses (Appendix~\ref{app:prereg}).
+
+\begin{table}[t]
+\centering\small
+\caption{Data Sources.
+Days count unique dates after certain dates were removed (Christmas Day for Favorita, M5 and CTA, and Sundays and other dates stores were closed for Rossmann).}
+\label{tab:panels}
+\adjustbox{max width=\textwidth}{\input{generated/tab_panels.tex}}
+\end{table}
+
+\paragraph{Procedures.}
+We ran each package using default parameters, but with $\alpha$ fixed to 5\% (Appendix~\ref{app:config}).
+\begin{itemize}
+\item \textbf{CausalPy} 0.9.0, \texttt{SyntheticControl} with the Dirichlet-weighted model.
+  The interval it uses by default is the posterior of the counterfactual's conditional mean (i.e., no observation-level noise included) \citep{causalpy}.
+\item \textbf{Matched Markets} 1.0.0, time-based regression (TBR) \citep{kerman2017tbr}.
+  Google archived this repository in October 2026.
+  While it is no longer updated, it can still be installed and used.
+  TBR aggregates geographies, so we run it on the untransformed units and convert the resulting interval to the log scale.
+\item \textbf{CausalImpact} 1.4.1 (bsts 0.9.11), which has a default \texttt{prior.level.sd} value of 0.01.
+\item \textbf{GeoLift} 2.7.5, conformal inference with the default \texttt{conformal\_type} of \texttt{"iid"}.
+  This is the R package, which was renamed GeoLift-Legacy in December 2026, after our analysis was completed.
+  Also in December 2026, Meta released a Python package named GeoLift which uses a different default method for estimating uncertainty: a studentized placebo interval.
+  We did not test the new Python package.
+\end{itemize}
+We run several additional procedures as well.
+We modify two of the above to use more conservative parameters: CausalImpact with \texttt{prior.level.sd = 0.1}, and GeoLift with \texttt{conformal\_type = "block"}.
+We also use the standard simplex synthetic control method with three different residual-based standard errors: independent, HAC, and another built using pre-period blocks.
+We run the unit permutation from \citet{abadie2010synthetic}, herein referred to as Abadie's unit permutation.
+We also run a custom local-level synthetic control implemented using the PyMC library.
+The interval for this method is the posterior distribution of the post-period average, including modeled observation-level noise.
+We also include two principled alternatives from the literature.
+First, \texttt{scpi} using the \texttt{scpi\_pkg} Python package version 4.0.0, using the default simplex weights and the post-period average (\texttt{effect = "unit"}), the time-averaged predictand of \citet{cattaneo2025staggered}.
+And second, the CWZ $t$-test using the authors' published code, setting $K = 3$.
+
+\paragraph{Uncertainty of the false positive rate.}
+Since the primary goal is to test if methods are hitting the expected 5\% FPR for a known null, we need a principled way of estimating the uncertainty of the FPR.
+One issue with conventional standard errors is that our windows necessarily have overlap, given that we run 500 iterations and each covers 208 days.
+Two iterations with a shared set of dates may also share the same shock, so we cannot treat their results as independent.
+We therefore take the binomial standard error and inflate it using a known design effect \citep{kish1965survey}.
+This effect is calculated as the ratio of the heteroskedasticity- and autocorrelation-consistent (HAC) variance to the binomial variance.
+The HAC-adjusted estimate accounts for overlap by weighting pairs of replicates by the fraction of their windows that overlap.
+The ratio is noisy due to having 500 replicates per method, so we estimate a single value per dataset by taking the median estimate across procedures, setting the minimum possible value to one.
+The dependence between windows turned out to be relatively weak; the median HAC-to-binomial variance ratio is \hacBinomRatio, and the pooled effects run from \designEffectLo\ to \designEffectHi.
+Once the corrected standard error is calculated, we estimate the FPR interval using $\pm 2$-standard-errors.
+We classify the FPR as \emph{calibrated} if the interval contains 5\%, \emph{conservative} if the interval is completely below 5\%, and \emph{over-rejecting} if the interval is completely above.
+
+\paragraph{Minimum detectable lift.}
+We characterize the precision of a method by the minimum lift a procedure can detect.
+We use half of the interval's width as an estimate of this minimum lift, as if the true lift is smaller than this, the interval will usually still include zero.
+This can also be denoted as the lift detected with 50\% power.
+Every procedure here except GeoLift is fitted on the pre-period alone, which means injected lifts will shift intervals but not change their shape.
+We can therefore calculate power at any lift using the null intervals without needing to simulate effects.
+Since GeoLift's conformal test also uses post-period residuals, its detectable lifts are approximate (Table~\ref{tab:mde}).
+We report the lift detected at 80\% power using this same method.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+% =====================================================================
+
+\subsection{Package defaults}\label{sec:defaults}
+% =====================================================================
+
+False positive rates are reported in Table~\ref{tab:fpr}.
+Using their default parameters, the CausalPy implementation rejects \causalpyLo--\causalpyHi\% of placebos, Matched Markets rejects \mmLo--\mmHi\%, CausalImpact rejects \ciDefaultLo--\ciDefaultHi\% and GeoLift rejects \geoDefaultLo--\geoDefaultHi\%.
+All four packages have FPRs significantly greater than the expected 5\%.
+Additionally, using several residual-based prediction intervals on a custom-fit synthetic control had high FPRs.
+Treating residuals as independent produces an interval that rejects \naiveLo--\naiveHi\% of placebos.
+An interval built using the Newey--West correction rejects \hacLo--\hacHi\%, and a standard error built using pre-period blocks that don't overlap rejects \blockLo--\blockHi\%.
+
+\begin{table}[t]
+\centering\small
+\caption{False positive rate (\%) across 500 placebos with $\pm 2$ standard errors (binomial adjusted for overlapping time windows).
+Bold: over-rejects (the interval is entirely above 5\%).
+Italic: conservative (interval entirely below 5\%).}
+\label{tab:fpr}
+\adjustbox{max width=\textwidth}{\input{generated/tab_fpr.tex}}
+\end{table}
+
+The packages have different failure mechanisms.
+CausalPy reports the posterior of the counterfactual's conditional mean, completely leaving out the noise in the outcome.
+While the package clearly documents this choice, by definition a counterfactual is an unobserved realization, so the interval should capture where the outcome actually is, not only where the mean is \citep{cattaneo2021prediction}.
+Matched Markets does include both error sources: uncertainty from the regression coefficients and from remaining noise unmodeled by the regression.
+However, it assumes independence of the daily errors in estimating total post-period variance.
+This underestimates the error across longer time periods when errors tend to persist (i.e., if the error is positive one day, it's likely to remain positive in subsequent days).
+GeoLift's default conformal method treats residuals as exchangeable, which is essentially the same assumption.
+CausalImpact includes a local level that absorbs drift, but by default its prior is so small that the level stays flat in most situations.
+
+\subsection{Modified defaults and other calibrated methods}\label{sec:fixes}
+
+When the \texttt{prior.level.sd} in CausalImpact is changed from its default of 0.01 to 0.1, its FPR is \ciPointOneLo--\ciPointOneHi\% across the five datasets.
+It doesn't over-reject on any of the five and is conservative on \ciPointOneConservativePanels.
+Similarly, modifying GeoLift to use the block conformal option brings the FPR much closer to 5\%.
+Its FPRs are \geoBlockLo--\geoBlockHi\% across the five datasets, with none being distinguishable from 5\%.
+Our custom local-level model is not significantly above 5\% on any of the datasets (\llDonorsLo--\llDonorsHi\%, conservative on \llDonorsConservativePanels), and neither is Abadie's unit permutation (\abadieLo--\abadieHi\%, conservative on \abadieConservativePanels).
+\texttt{scpi} is conservative on all five (\scpiLo--\scpiHi\%), while the CWZ $t$-test is calibrated on four datasets and over-rejects on \cwzOverPanels\ (\cwzLo--\cwzHi\%).
+\texttt{scpi} being conservative is expected given its design.
+The bound it uses on the average post-period noise allows for errors that don't cancel at all \citep[Sec.~4.2]{cattaneo2025staggered}, which while it does protect against persistent errors, also comes with wider intervals.
+The $t$-test standard error is built from pre-period cross-fit estimates, which understate the effect of drift that builds up between the pre- and post-periods.
+When we simulate a gap with weights fixed, the $t$-test rejects \cwzSimNoise\% when errors are independent and about \cwzSimDriftHi\% with high drift.
+It does use out-of-sample errors to estimate its standard error, so it avoids the significant FPRs we see from in-sample residual-based methods (Section~\ref{sec:why}).
+But because those out-of-sample errors are not necessarily in the future, there is still extrapolation that it fails to model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_fpr_mde.pdf}
+\caption{False positive rate vs the lift the interval can detect for the four packages on the five datasets.
+Solid markers are using default parameters, hollow markers the more sound alternatives (CausalImpact \texttt{prior.level.sd = 0.1}; GeoLift block conformal).
+No procedure is both narrow and at or near the nominal 5\%.}
+\label{fig:fprmde}
+\end{figure}
+
+We find an unavoidable tradeoff between the false positive rate and precision (Figure~\ref{fig:fprmde}, Table~\ref{tab:mde}).
+The procedures that control false positives need lifts of roughly \calibMdeLo--\calibMdeHi\% before they detect an effect with 50\% power on the datasets in this study.
+Meanwhile, three of the four packages with default parameters claim \claimMdeLo--\claimMdeHi\%.
+This means CausalImpact's documented alternative needs \ciCostLo--\ciCostHi\ times the detectable lift to buy calibration, and GeoLift's, whose default was already less overconfident, \geoCostLo--\geoCostHi\ times.
+The conservative procedures sacrifice more precision than required, since they reject significantly fewer than 5\% of placebos.
+However, there clearly remains a large gap in the detectable lifts of the default, over-rejecting methods and the calibrated ones.
+The clearest interpretation of this is that the precision the default methods claim simply does not exist in these data.
+\texttt{scpi} and the CWZ $t$-test, arguably the most principled methods in the literature, don't escape the trade-off.
+Neither is more precise than the modified CausalImpact or GeoLift methods, neither of which over-rejects, and the $t$-test's interval is occasionally quite large.
+
+\begin{table}[t]
+\centering\small
+\caption{Detectable lift (\%): at 50\% power (from median interval half-width) / at 80\% power.
+For the methods that over-reject, the 50\% power is the inferred lift from the interval half-width, not its actual power. The 80\% figure, which we measure from null rejections, is omitted because they already reject most true nulls at zero lift.
+$^\dagger$GeoLift's conformal test uses post-period residuals, so we approximate its power from shifted intervals.}
+\label{tab:mde}
+\adjustbox{max width=\textwidth}{\input{generated/tab_mde.tex}}
+\end{table}
+
+We also test our local-level model without donors, removing the synthetic control element.
+We find it still does not over-reject, but with much wider intervals.
+This is intuitive, as the width of a prediction interval is tied to forecast error, which you would expect to be higher without the donors.
+Donors therefore improve precision but not necessarily calibration.
+
+\subsection{Sensitivity analyses}\label{sec:sweep}
+
+The results in Section~\ref{sec:fixes} were completed using our primary setup: a daily 28-day post-period with one treated geography.
+We run sensitivity analyses to test the effect of modifying each of these in turn.
+We run a $2\times2\times2$ factorial of test length (28/56 days), number of donors (30/all) and number of treated geographies (1/3), and run the baseline with weekly data aggregation (a 4-week post-period).
+These 9 designs are run with all methods, the slower ones (PyMC-based methods and GeoLift) with 200 replicates instead of 500 outside the baseline.
+For faster methods we also change each factor one at a time from the baseline: a 14-day post-period, 10 treated geographies, and 2- and 8-week post-periods on weekly data.
+Tables~\ref{tab:sweep} and~\ref{tab:factorial} report results that we average across the five datasets.
+
+\begin{table}[t]
+\centering\small
+\caption{False positive rate (\%) averaged over the five datasets, varying one design choice at a time from the baseline of daily, 28-day post-period, 30 donors, and one treated geography.
+$^\ddagger$Group-matched placebos when more than one geography is treated.}
+\label{tab:sweep}
+\adjustbox{max width=\textwidth}{\input{generated/tab_sweep.tex}}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Main effect of changing three design choices on the FPR, in percentage points, averaged over the other factors and five datasets.}
+\label{tab:factorial}
+\adjustbox{max width=\textwidth}{\input{generated/tab_factorial.tex}}
+\end{table}
+
+\paragraph{Test length has the strongest effect.}
+Longer post-periods lead to higher FPRs for the two methods that assume independent errors: Matched Markets and our naive interval.
+The naive interval rejects \naiveFourteen\%, \naiveTwentyEight\% and \naiveFiftySix\% of placebos at 14, 28, and 56 days, while Matched Markets rejects \mmFourteen\%, \mmTwentyEight\%, and \mmFiftySix\% (Figure~\ref{fig:horizon}).
+This is likely because the residuals have a drift component that grows over time, which is ignored by these methods.
+CausalPy also doesn't model the drift component, but excluding observation noise affects the shorter intervals more, so it cancels out the effect of test length on FPR.
+Test length has little effect on the calibrated and conservative methods.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_horizon.pdf}
+\caption{False positive rate vs test length, averaged across five datasets, on daily (left) and weekly (right) data.
+Dashed line is the nominal 5\%.}
+\label{fig:horizon}
+\end{figure}
+
+\paragraph{Results hold across number of donors and treated geographies.}
+Using all donors instead of 30 has basically no effect on any of the methods.
+Similarly, when the number of treated geographies increases to three or ten, the rejection rate does not change meaningfully for most methods.
+The exception is Abadie's permutation, which is explained in Section~\ref{sec:why}.
+
+\paragraph{Weekly data invalidates fixed priors.}
+When using weekly data instead of daily, the methods that modeled drift using a fixed prior (CausalImpact with \texttt{prior.level.sd = 0.1} and our local-level model) are no longer calibrated.
+When we change the 28-day post-period to a 4-week post-period, CausalImpact with drift prior of 0.1 goes from \ciPointOneDaily\% to \ciPointOneWeekly\%, and our local-level model goes from \llDaily\% to \llWeekly\%.
+CausalImpact over-rejects on \ciPointOneWeeklyOverPanels\ (up to \ciPointOneWeeklyMax\%), and the local level on \llDonorsWeeklyOverPanels\ (up to \llDonorsWeeklyMax\%).
+GeoLift's block option remains calibrated, as it does not rely on a prior.
+The issue is the scale of the prior, which is encoded relative to the outcome's pre-period standard deviation.
+While the drift remains the same on daily vs weekly data, the outcome's variance decreases significantly, as aggregation removes the daily noise.
+The same 0.1 ends up implying less drift per week than on daily data, which leads to the post-period drift in residuals not being properly captured.
+In CausalImpact the prior is worth about 32 pseudo-observations.
+So even if the pre-period supported a stronger drift, there isn't enough to meaningfully move the prior with only 26 pre-period observations.
+We checked this by running CausalImpact's model in bsts twice each on Favorita and M5, with priors of 0.01 and 0.1.
+The fitted standard deviation basically just returns whichever prior it started with; the data barely moves it at all.
+A method for choosing that prior from data will be the focus of future work.
+
+% =====================================================================
+\section{Mechanism: out-of-sample drift}\label{sec:why}
+% =====================================================================
+
+We find the error of a $k$-day average of out-of-sample residuals to be larger than expected from independent noise, and increasingly so with larger $k$, indicating drift is present.
+
+\paragraph{Overfit is not the primary cause.}
+One potential cause of the high false positive rates is overfitting.
+The synthetic control weights are optimized to minimize pre-period error.
+These weights may in part fit to noise, leading to poor generalization on the post-period.
+Higher post-period error than expected would lead to more rejections on placebos.
+We checked this on the data from Section~\ref{sec:defaults}.
+We divided each post-period residual by the pre-period residual standard deviation.
+On average, this should be about 1, if the synthetic control is not overfitting.
+The root mean square of these normalized residuals is \oosDayOneLo--\oosDayOneHi\ on the first post-period day and \oosSizeLo--\oosSizeHi\ across the 28-day period.
+So the error from a single post-period day ends up being slightly larger than a pre-period one, indicating a small amount of overfitting is present.
+If we switch to first aggregating the 28 post-period residuals and then dividing by the expected standard error assuming independence, it ends up being \oosMeanLo--\oosMeanHi\ times larger.
+Therefore, most of the FPR comes from daily errors cancelling out less than expected, not from the individual errors themselves being larger than expected.
+Within a particular post-period, the residuals tend to share the same sign, which multiplies the daily error by an additional \oosAvgLo--\oosAvgHi.
+
+\paragraph{Dependence in the out-of-sample errors.}
+We ran a separate analysis to identify and characterize the random walk component in these data.
+We randomly selected 200 windows per dataset, fitting weights to the first 90 days and splitting the subsequent 118 days into non-overlapping blocks of $k$ days each.
+We find the variance of the means of these blocks, relative to independent noise, increases with $k$ (Figure~\ref{fig:vr} and Table~\ref{tab:mechanism}).
+By 28 days it is \vrTwentyEightLo--\vrTwentyEightHi\ times what would be expected with independent noise.
+This is indicative of the data containing or partially containing a persistent drift component.
+A random walk plus noise process implies roughly this amount of variance on Favorita and Rossmann, but overstates it on the other three, most notably EIA-930 (Appendix~\ref{app:gapmodel}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_varratio.pdf}
+\caption{Variance of out-of-sample residual block means of size $k$, divided by the variance expected under independent noise. 200 placebo windows per dataset.}
+\label{fig:vr}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Evidence of drift in out-of-sample residuals.
+Left: variance ratio of out-of-sample gap means.
+Right: false positive rate of three standard errors derived from in-sample residuals.}
+\label{tab:mechanism}
+\adjustbox{max width=\textwidth}{\input{generated/tab_mechanism.tex}}
+\end{table}
+
+\paragraph{In-sample residual dependence is inadequate.}
+HAC and block standard errors use the in-sample residuals to estimate and correct for dependence.
+However, the drift that persists in in-sample residuals is smaller than in out-of-sample residuals.
+One reason for this is that the weights are optimized to minimize in-sample residuals, which leads to removing slow variation more than day-to-day noise.
+We used the same 118-day out-of-sample windows described above, and tested the effect of refitting weights on the 118-day period vs using weights fit on the prior 90 days.
+Refitting the weights cuts the residual's daily variance by \absorbDailyLo--\absorbDailyHi\%, but it cuts the variance of the 28-day means by \absorbMeanLo--\absorbMeanHi\%.
+The dependence in out-of-sample residuals is at least partially removed by using in-sample residuals.
+As a result, while the in-sample residual corrections reduce the FPR, none of them reach an FPR of 5\%.
+
+\paragraph{Aggregation removes noise, but not drift.}
+Aggregating removes independent noise faster than it does a shared and persistent drift.
+This is true whether the aggregation is from days into weeks or over several treated geographies.
+The ratio of drift to noise grows larger after aggregating, meaning procedures that are calibrated before aggregating may not be after.
+\begin{itemize}
+\item \emph{Weekly data.} CausalImpact with \texttt{prior.level.sd = 0.1} and our local level model do not over-reject on daily data, but do over-reject on weekly data (Section~\ref{sec:sweep}).
+  The drift prior for both is scaled based on the outcome's pre-period standard deviation.
+  As stated above, aggregation reduces this standard deviation by removing noise, so the ratio of drift to standard deviation grows larger.
+\item \emph{Abadie's permutation with multiple treated geographies.} The permutation test compares the treated unit's post-to-pre fit ratio with the same ratio for each donor.
+  When the treated unit is actually an average of several geographies, it fits the pre-period better than any single donor, since the noise has been cancelled out.
+  This leads to a similar drift producing a larger post-to-pre ratio than any single donor, making the composite look unusual.
+  The solution is to use placebo groups that have the same size \citep{cavallo2013disasters}.
+  Across the tests with multiple treatments, single-unit placebos have FPRs of \singlePermLo--\singlePermHi\% and group-matched placebos have rejection rates of \groupPermLo--\groupPermHi\% (Table~\ref{tab:groupperm}), with better resolution as well.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Abadie's permutation with multiple treated geographies, averaged over the five datasets: single-unit placebos compared to placebo groups of the treated group's size.}
+\label{tab:groupperm}
+\adjustbox{max width=\textwidth}{\input{generated/tab_groupperm.tex}}
+\end{table}
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+% =====================================================================
+
+\subsection{Practical guidance}\label{sec:practice}
+% =====================================================================
+
+{\sloppy
+\begin{enumerate}
+\item \textbf{Do not trust the default synthetic control intervals.} With default arguments, all four packages tested are over-confident, and should not be trusted without investigation and backtesting on the relevant dataset.
+\item \textbf{Favor conservative intervals.} We find CausalImpact with \texttt{prior.level.sd = 0.1} to be either calibrated or conservative on our daily data experiments.
+  Similarly, GeoLift with \texttt{conformal\_type = "block"} is much closer to calibrated than with its default \texttt{conformal\_type = "iid"}.
+  Both of these parameter modifications lead to more conservative intervals that we find more accurately model the datasets used in this study.
+\item \textbf{Run placebo backtests to size experiments correctly.} Before running an experiment, run the method you intend to use afterwards on placebo backtests.
+  Everything about the backtest should match the planned experiment (number of treated units, donor units, pre- and post-period length, etc.).
+  Continue to iterate until placebos are rejected at about 5\% and the detectable lift is something the campaign could actually produce.
+  You can estimate the power curve without simulating real effects, since for methods that use the pre-period to fit intervals, an injected lift will change where the interval is centered, but not its shape.
+\item \textbf{Calibrate drift priors.} If using a parameter to model drift relative to the noise in the outcome, calibrate this based on the levels of noise and drift present in your data at the chosen aggregation.
+  This can be done using placebo backtests.
+  Our weekly experiments might have been calibrated had we followed this procedure instead of using the constant \texttt{prior.level.sd = 0.1} for CausalImpact.
+\item \textbf{Longer post-periods increase likelihood of over-rejection.} The longer the post-period, the larger the impact of an unmodeled drift term.
+\end{enumerate}
+}
+
+\subsection{Limitations}\label{sec:limits}
+
+Our datasets only cover three domains and five sources.
+Actual geography-based experiments often run on higher-level aggregates, such as at the designated-market-area level.
+We instead use treated units of stores, balancing authorities, and rail stations.
+We do sensitivity analyses on multiple aggregated treated geographies, but this does not exactly mirror common practice.
+We select treated units randomly, while in real experiments the selection is often not random.
+Random selection inflates the effectiveness of permutation-based methods, since by definition the treated unit is equivalent to a randomly-chosen donor.
+We only run packages with default parameters and with a couple of reasonable modifications (Appendix~\ref{app:config}), not across every reasonable configuration.
+When we test multiple treated geographies, we average log outcomes, since we also fit the synthetic control on the log scale.
+This has the benefit of ensuring the composite outcome is not outside of the donor values.
+However, it also weights every geography equally, while typical experiments will aggregate the natural values to assign more weight to larger geographies.
+We also give GeoLift this as a single treated unit, not using its native multi-location mode (which takes the arithmetic mean of the treated markets).
+Our custom local-level model was developed in part by testing on three of the five datasets.
+The other two serve as an out-of-sample test (Appendix~\ref{app:prereg}).
+
+% =====================================================================
+\section{Conclusion}
+% =====================================================================
+
+Synthetic control intervals from some of the major open-source packages available are too narrow by default on real data.
+The gap between the treated unit and its synthetic control commonly has a drift in the post-period that is difficult to accurately model with fitted residuals.
+Two packages have documented conservative alternatives that largely fix the issue, but the detectable lifts of these intervals are up to \ciCostHi\ times larger.
+The cost is likely not an artifact of these specific fixes, but instead the maximum precision allowed by the data tested in this study.
+Experiments sized against the default intervals will be too optimistic about what effect can be detected.
+
+\paragraph{Reproducibility.} Code, configurations and per-replicate results are in the repository \url{https://github.com/robert-robison/synthetic-control-intervals}.
+A script in this repo generates every table and figure, and every number we report from our experiments, from those results.
+
+\paragraph{Disclosure of AI use.} This research was done with the assistance of large language models, which wrote much of the code, made some analysis suggestions, and wrote a first draft.
+The author made all major analysis decisions, interpreted the results, and rewrote the paper in full.
+
+\bibliography{refs}
+
+\appendix
+
+% =====================================================================
+\section{Package configurations}\label{app:config}
+% =====================================================================
+
+{\sloppy
+
+\begin{itemize}
+\item \textbf{CausalPy 0.9.0}: \texttt{SyntheticControl} with \texttt{WeightedSumFitter}, 1{,}000 draws after 1{,}000 tuning using two chains. We use the 95\% posterior interval of the conditional mean.
+\item \textbf{Matched Markets 1.0.0}: \texttt{TBR(use\_cooldown=False)}, \texttt{summary(level=0.95, tails=2, report="last")}; treatment group is the treated geography, control group is the donors.
+\item \textbf{CausalImpact 1.4.1} (bsts 0.9.11): \texttt{niter = 1000}, \texttt{nseasons = 1}, \texttt{alpha = 0.05}, \texttt{prior.level.sd} 0.01 (default) or 0.1.
+  CausalImpact assigns bsts's sampler seed as 1, so every fit uses the same sampler stream.
+\item \textbf{GeoLift 2.7.5}: \texttt{alpha = 0.05}, \texttt{ConfidenceIntervals = TRUE}, \texttt{fixed\_effects = TRUE}, \texttt{model = "none"}, \texttt{conformal\_type} \texttt{"iid"} (default) or \texttt{"block"}.
+\item \textbf{Local level + donors} (ours, PyMC): Dirichlet donor weights; the level is a Gaussian random walk with $\sigma_\text{level} \sim \text{HalfNormal}(0.1\,\text{sd}(y_\text{pre}))$; day-of-week effects are included; NUTS sampler, two chains with 400 draws after 400 tuning; interval taken from the forecast distribution of the post-period average.
+\item \textbf{scpi} (\texttt{scpi\_pkg} 4.0.0): simplex weights, \texttt{effect="unit"}, \texttt{u\_alpha = e\_alpha = 0.025}, interval taken from the Gaussian out-of-sample bounds, all other options left at their default values.
+\item \textbf{CWZ $t$-test}: \texttt{sc.cf} from the authors' \texttt{scinference} code, $K = 3$, $t_{K-1}$ critical values.
+\end{itemize}
+}
+
+% =====================================================================
+\section{Pre-registered held-out datasets}\label{app:prereg}
+% =====================================================================
+
+The CTA and Rossmann datasets were added after the study's initial development.
+Before either was tested, we recorded construction rules, settings, criteria for calibration, and a prediction.
+All four package defaults over-rejected on both datasets, as we predicted.
+In the pre-registration, we specified cluster-robust standard errors over consecutive 208-day blocks for the uncertainty in the FPR.
+This was a design oversight, as our datasets only have \clustersLo--\clustersHi\ of these clusters, which is too few for the estimator to be reliable.
+We therefore use the design-effect standard errors described in Section~\ref{sec:design} instead.
+We score predictions under both:
+
+\begin{center}\small
+\adjustbox{max width=\textwidth}{\input{generated/tab_prereg_criteria.tex}}
+\end{center}
+
+\noindent The only difference between the two is the GeoLift block method on the CTA dataset: it shows as calibrated using the design-effect SE, but over-rejects with the pre-registered cluster SE.
+This is a slight deviation, as one interval barely includes 5\% and the other barely does not.
+Additionally, we pre-registered a regression of the naive interval false positive rate on the in-sample residual autocorrelation at lag one.
+We fit this on 14 earlier panel configurations.
+The predictions for the CTA and Rossmann datasets are:
+
+\begin{center}\small
+\adjustbox{max width=\textwidth}{\input{generated/tab_prereg_fingerprint.tex}}
+\end{center}
+
+% =====================================================================
+\section{Structure of the out-of-sample residuals}\label{app:gapmodel}
+% =====================================================================
+
+We use an additional experiment to characterize how well a random walk plus noise process fits out-of-sample synthetic control residuals.
+For each dataset, we fit local level models to out-of-sample residuals on many windows, calculate the signal-to-noise ratio, and take the median.
+We then calculate the variance ratio this model implies, and compare it to the variance ratio calculated directly from the residuals.
+An iid process would have a value of one.
+The drift is estimated at exactly zero in roughly \qZeroLo--\qZeroHi\% of windows, which is a result consistent with the pile-up problem noted in \citet{shephard1990local}.
+The variance ratio of Favorita and Rossmann is about the same from both methods.
+M5, CTA, and especially EIA-930 have larger variance ratios from the fitted local model.
+One explanation is the drift could be fading over time, meaning the out-of-sample residuals from these data may follow a long-memory process.
+
+\begin{table}[h]
+\centering\small
+\caption{Variance ratio of 28-day means of out-of-sample residuals, observed and as implied by a local level model fit using each dataset's median estimated signal-to-noise ratio.
+Independent noise would be 1.}
+\label{tab:gapmodel}
+\adjustbox{max width=\textwidth}{\input{generated/tab_gapmodel.tex}}
+\end{table}
+
+% =====================================================================
+\section{Synthetic data}\label{app:synthetic}
+% =====================================================================
+
+We built simulations with the same structure as those of \citet{recast2025} to confirm that using block standard errors mostly resolves the over-rejection when the only persistence on the unit-level is stationary.
+For the simulation, each unit's log outcome is a common factor that is shared by all units covering 60\% of the variance plus a stationary AR(1) component specific to that unit.
+For each synthetic panel, we run 600 windows, each with a 180-day pre-period, a 14-day post-period, and 15 potential donors.
+As the AR(1) coefficient increases, an interval that assumes iid residuals rejects up to \synthSerialHi\%, while the block standard error lowers that to a max of \synthSerialBlockHi\%.
+Using the block correction removes most of the over-rejection but not all of it.
+With high AR(1) coefficients, adjacent 14-day blocks become correlated themselves (roughly \synthBlockCorr\ with an AR(1) of \synthMaxAr).
+This causes the spread of the 14-day block means to underestimate the variance.
+We find that stationary persistence is therefore mostly resolved with a block correction, while the out-of-sample residual drift in the real datasets is not (Section~\ref{sec:why}).
+
+\begin{table}[h]
+\centering\small
+\caption{False positive rates (\%) of residual-based intervals on synthetic data, using 600 placebo windows each, as the unit-specific AR(1) coefficient varies.
+Gap AR(1) is the lag-1 autocorrelation of the in-sample residuals.}
+\label{tab:synthetic}
+\adjustbox{max width=\textwidth}{\input{generated/tab_synthetic.tex}}
+\end{table}
+
+\end{document}

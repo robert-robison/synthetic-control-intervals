@@ -1,0 +1,48 @@
+{
+  "seed": 20260904,
+  "config": {
+    "arm": "local_level",
+    "panels": [
+      "favorita"
+    ],
+    "no_donors": false,
+    "n_pre": 180,
+    "n_post": 28,
+    "n_donors": 30,
+    "n_reps": 10,
+    "tau": 0.1,
+    "effect_shape": "step",
+    "alpha": 0.05,
+    "draws": 400,
+    "tune": 400,
+    "chains": 2,
+    "target_accept": 0.9,
+    "ar_order": 5,
+    "level_prior_scale": 0.1,
+    "seed": 20260904,
+    "tag": "probe_favorita"
+  },
+  "summary": [
+    {
+      "panel": "favorita",
+      "arm": "local_level",
+      "donors": true,
+      "tau": 0.1,
+      "n_reps": 10,
+      "reject_rate": 0.6,
+      "fpr": 0.6,
+      "coverage_of_true": 1.0,
+      "mean_att_true": 0.09531017980432496,
+      "mean_att_error": 0.007346770779420872,
+      "mean_se": 0.04964026134333337,
+      "mean_ci_width": 0.19627966563981858,
+      "p90_abs_effect_pct": 15.055050914948259,
+      "median_abs_effect_pct": 11.705476899965763,
+      "runtime_sec": 333,
+      "mean_smoothing_alpha": 0.12481759896658659,
+      "mean_divergences": 1.0,
+      "pct_att_rhat_ok": 1.0,
+      "median_att_ess": 734.0982618479155
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+%% VERIFIED THIS SESSION -- URL fetched and content confirmed.
+
+%% Key kept as recast2025 so the CODE (MIT) abstract.tex still resolves; the page
+%% is dated June 2026 and bylined Robson Tigre (re-checked 2026-09-29). Their
+%% GeoLift arm is NOT at defaults: src/R/run_geolift.R sets model = "Ridge",
+%% conformal_type = "block".
+@misc{recast2025,
+  title  = {Open-Source Geo-Experiment Tools: A Head-to-Head Simulation Study},
+  author = {Tigre, Robson},
+  howpublished = {Recast Research},
+  year   = {2026},
+  url    = {https://research.getrecast.com/geolift-sim-study},
+  xnote   = {Accessed 2026-09-29}
+}
+
+@manual{causalimpactdocs,
+  title  = {{CausalImpact}: Inferring Causal Effects using {B}ayesian
+            Structural Time-Series Models},
+  author = {Brodersen, Kay H. and Hauser, Alain},
+  note   = {R package version 1.4.1, help page for \texttt{CausalImpact()}},
+  year   = {2025},
+  xnote   = {Verified from the installed package: prior.level.sd "Defaults to
+            0.01 ... When in doubt, a safer option is to use 0.1"}
+}
+
+@article{bertrand2004trust,
+  title   = {How Much Should We Trust Differences-in-Differences Estimates?},
+  author  = {Bertrand, Marianne and Duflo, Esther and Mullainathan, Sendhil},
+  journal = {Quarterly Journal of Economics},
+  volume  = {119}, number = {1}, pages = {249--275}, year = {2004},
+  xnote    = {Verified via Crossref. Placebo laws on CPS; up to 45\% significant
+             at 5\%}
+}
+
+@article{ferman2021imperfect,
+  title   = {Synthetic Controls with Imperfect Pretreatment Fit},
+  author  = {Ferman, Bruno and Pinto, Cristine},
+  journal = {Quantitative Economics},
+  volume  = {12}, number = {4}, pages = {1197--1221}, year = {2021},
+  xnote    = {Verified via Crossref; abstract read on arXiv 1911.08521}
+}
+
+@article{masini2021counterfactual,
+  title   = {Counterfactual Analysis With Artificial Controls: Inference, High
+             Dimensions, and Nonstationarity},
+  author  = {Masini, Ricardo and Medeiros, Marcelo C.},
+  journal = {Journal of the American Statistical Association},
+  volume  = {116}, number = {536}, pages = {1773--1788}, year = {2021},
+  xnote    = {Verified via Crossref. I(1) without cointegration: the effect
+             estimator diverges}
+}
+
+@article{shen2023same,
+  title   = {Same Root Different Leaves: Time Series and Cross-Sectional Methods
+             in Panel Data},
+  author  = {Shen, Dennis and Ding, Peng and Sekhon, Jasjeet and Yu, Bin},
+  journal = {Econometrica},
+  volume  = {91}, number = {6}, pages = {2125--2154}, year = {2023},
+  xnote    = {Verified via Crossref}
+}
+
+@article{menchetti2023carima,
+  title   = {Combining Counterfactual Outcomes and {ARIMA} Models for Policy
+             Evaluation},
+  author  = {Menchetti, Fiammetta and Cipollini, Fabrizio and Mealli, Fabrizia},
+  journal = {The Econometrics Journal},
+  volume  = {26}, number = {1}, pages = {1--24}, year = {2023},
+  xnote    = {Verified via Crossref}
+}
+
+@article{chernozhukov2025ttest,
+  title   = {Debiasing and $t$-Tests for Synthetic Control Inference on Average
+             Causal Effects},
+  author  = {Chernozhukov, Victor and W{\"u}thrich, Kaspar and Zhu, Yinchu},
+  journal = {arXiv preprint arXiv:1812.10820},
+  year    = {2025},
+  xnote    = {v9, May 2025; no journal-ref. Abstract: "valid with stationary and
+             non-stationary data"}
+}
+
+@article{almeida2025variances,
+  title   = {Estimating Variances for Causal Panel Data Estimators},
+  author  = {Almeida, Alexander and Athey, Susan and Imbens, Guido and
+             Lestant, Eva and Olaizola, Alexia},
+  journal = {arXiv preprint arXiv:2510.11841},
+  year    = {2025},
+  xnote    = {Coverage 0.87--0.95 on semi-synthetic panels calibrated to real
+             data; single treated unit/period focus}
+}
+
+@misc{causalpy,
+  title  = {{CausalPy}: causal inference for quasi-experiments},
+  author = {{PyMC Labs}},
+  year   = {2026},
+  note   = {Python package version 0.9.0. The default interval is described
+            under ``Estimate extraction'' in the \texttt{SyntheticControl}
+            API reference},
+  url    = {https://causalpy.readthedocs.io/en/latest/api/generated/causalpy.experiments.synthetic_control.SyntheticControl.html},
+  xnote   = {v0.9.0. Default interval from \texttt{post\_impact}. The same
+            Notes paragraph appears in the v0.9.0 docstring: Bayesian backends
+            subtract the posterior conditional expectation mu, not y_hat}
+}
+
+@misc{geolift,
+  title  = {{GeoLift}: Synthetic Control Method to Calculate Lift at a Geo Level},
+  author = {{Meta Platforms}},
+  year   = {2026},
+  note   = {R package version 2.7.5. The repository was renamed GeoLift-Legacy
+            in December 2026, when a separate Python package took the GeoLift name},
+  url    = {https://github.com/facebookincubator/GeoLift-Legacy},
+  xnote   = {Conformal inference default; delegates to augsynth. Tested
+            commit db34ea4. Python GeoLift v1.0.1 released 2026-12-17 at
+            github.com/facebookincubator/GeoLift; its default is a studentized
+            placebo interval, not conformal}
+}
+
+@misc{augsynth,
+  title  = {augsynth: Augmented Synthetic Control Method},
+  author = {Ben-Michael, Eli},
+  year   = {2026},
+  url    = {https://github.com/ebenmichael/augsynth},
+  xnote   = {\texttt{compute\_permute\_pval} in R/inference.R}
+}
+
+@article{brodersen2015causalimpact,
+  title   = {Inferring Causal Impact Using Bayesian Structural Time-Series Models},
+  author  = {Brodersen, Kay H. and Gallusser, Fabian and Koehler, Jim and
+             Remy, Nicolas and Scott, Steven L.},
+  journal = {Annals of Applied Statistics},
+  volume  = {9}, number = {1}, pages = {247--274}, year = {2015},
+  xnote    = {Cited for: the BSTS local level counterfactual, and for
+             ``settings where a randomised experiment is unavailable''}
+}
+
+@article{abadie2021using,
+  title   = {Using Synthetic Controls: Feasibility, Data Requirements, and
+             Methodological Aspects},
+  author  = {Abadie, Alberto},
+  journal = {Journal of Economic Literature},
+  volume  = {59}, number = {2}, pages = {391--425}, year = {2021},
+  xnote    = {Cited for: synthetic controls are widely applied, including
+             outside academia}
+}
+
+@article{athey2017state,
+  title   = {The State of Applied Econometrics: Causality and Policy Evaluation},
+  author  = {Athey, Susan and Imbens, Guido W.},
+  journal = {Journal of Economic Perspectives},
+  volume  = {31}, number = {2}, pages = {3--32}, year = {2017},
+  xnote    = {Cited for: synthetic control as the most important innovation in
+             the policy evaluation literature. See REFERENCES\_NOTES on the
+             preprint/published wording difference}
+}
+
+@techreport{vaver2011geo,
+  title       = {Measuring Ad Effectiveness Using Geo Experiments},
+  author      = {Vaver, Jon and Koehler, Jim},
+  institution = {Google Inc.},
+  year        = {2011},
+  url         = {https://research.google/pubs/measuring-ad-effectiveness-using-geo-experiments/},
+  xnote        = {Cited for: the origin of the geo experiment. NB their design
+                 \emph{randomises} geos --- see REFERENCES\_NOTES}
+}
+
+@article{chernozhukov2021conformal,
+  title   = {An Exact and Robust Conformal Inference Method for Counterfactual
+             and Synthetic Controls},
+  author  = {Chernozhukov, Victor and W{\"u}thrich, Kaspar and Zhu, Yinchu},
+  journal = {Journal of the American Statistical Association},
+  volume  = {116}, number = {536}, pages = {1849--1864}, year = {2021},
+}
+
+@article{lei2024refined,
+  title   = {Inference for Synthetic Controls via Refined Placebo Tests},
+  author  = {Lei, Lihua and Sudijono, Timothy},
+  journal = {arXiv preprint arXiv:2401.07152},
+  year    = {2025},
+  xnote    = {Co-author verified 2026-09-29; latest revision April 2025}
+}
+
+@article{morley2013pileup,
+  title   = {The `Pile-up Problem' in Trend-Cycle Decomposition of Real GDP:
+             Classical and Bayesian Perspectives},
+  author  = {Morley, James and Piger, Jeremy},
+  year    = {2013},
+  journal = {MPRA Paper 51118},
+  url     = {https://mpra.ub.uni-muenchen.de/51118/},
+  xnote    = {VERIFY authorship}
+}
+
+%% ===================================================================
+%% NOT VERIFIED THIS SESSION -- from memory. CHECK BEFORE SUBMITTING.
+%% ===================================================================
+
+@article{abadie2010synthetic,
+  title   = {Synthetic Control Methods for Comparative Case Studies:
+             Estimating the Effect of California's Tobacco Control Program},
+  author  = {Abadie, Alberto and Diamond, Alexis and Hainmueller, Jens},
+  journal = {Journal of the American Statistical Association},
+  volume  = {105}, number = {490}, pages = {493--505}, year = {2010},
+  xnote    = {UNVERIFIED. Cited for: the placebo/permutation test}
+}
+
+
+@article{arkhangelsky2021sdid,
+  title   = {Synthetic Difference-in-Differences},
+  author  = {Arkhangelsky, Dmitry and Athey, Susan and Hirshberg, David A. and
+             Imbens, Guido W. and Wager, Stefan},
+  journal = {American Economic Review},
+  volume  = {111}, number = {12}, pages = {4088--4118}, year = {2021},
+  xnote    = {UNVERIFIED. Cited for: unit fixed effects relaxing the convex hull}
+}
+
+@article{makridakis2022m5,
+  title   = {The M5 competition: Background, organization, and implementation},
+  author  = {Makridakis, Spyros and Spiliotis, Evangelos and Assimakopoulos, Vassilios},
+  journal = {International Journal of Forecasting},
+  volume  = {38}, number = {4}, pages = {1325--1336}, year = {2022},
+  xnote    = {Verified via Crossref 2026-10-30}
+}
+
+@book{harvey1989structural,
+  title     = {Forecasting, Structural Time Series Models and the Kalman Filter},
+  author    = {Harvey, Andrew C.},
+  publisher = {Cambridge University Press}, year = {1989},
+  xnote      = {UNVERIFIED. Cited for: local level model, ETS(A,N,N) equivalence}
+}
+
+@misc{matchedmarkets,
+  title  = {{Matched Markets}: design and analysis of geo experiments},
+  author = {{Google}},
+  year   = {2025},
+  note   = {Python package version 1.0.0. The repository was archived
+            (read-only) on 26 October 2026},
+  url    = {https://github.com/google/matched_markets},
+  xnote   = {v1.0.0, Apache-2.0. TBR analysis used; the market-selection
+            half of the package is not}
+}
+
+@techreport{kerman2017tbr,
+  title       = {Estimating Ad Effectiveness using Geo Experiments in a
+                 Time-Based Regression Framework},
+  author      = {Kerman, Jouni and Wang, Peng and Vaver, Jon},
+  institution = {Google Inc.},
+  year        = {2017},
+  url         = {https://research.google/pubs/pub45950/},
+  xnote        = {Verified: author list, title, year and venue confirmed}
+}
+
+@article{cattaneo2021prediction,
+  title   = {Prediction Intervals for Synthetic Control Methods},
+  author  = {Cattaneo, Matias D. and Feng, Yingjie and Titiunik, Roc\'io},
+  journal = {Journal of the American Statistical Association},
+  volume  = {116}, number = {536}, pages = {1865--1880}, year = {2021},
+  xnote    = {PRIOR ART for the two-source decomposition in Result 3.
+             Per-period estimand; software is \texttt{scpi}}
+}
+
+@article{li2020average,
+  title   = {Statistical Inference for Average Treatment Effects Estimated by
+             Synthetic Control Methods},
+  author  = {Li, Kathleen T.},
+  journal = {Journal of the American Statistical Association},
+  volume  = {115}, number = {532}, pages = {2068--2083}, year = {2020},
+  xnote    = {Bibliographic details verified via Crossref 2026-09-29. Targets
+             the AVERAGE effect; covers stationary, trend-stationary and
+             unit-root cases. Full text not read}
+}
+
+%% ===================================================================
+%% Added for the paper (2026-10-30). Each verified against the publisher
+%% record or the paper itself in this project's session notes.
+%% ===================================================================
+
+@article{cavallo2013disasters,
+  title   = {Catastrophic Natural Disasters and Economic Growth},
+  author  = {Cavallo, Eduardo and Galiani, Sebastian and Noy, Ilan and Pantano, Juan},
+  journal = {Review of Economics and Statistics},
+  volume  = {95}, number = {5}, pages = {1549--1561}, year = {2013},
+  xnote    = {Placebo inference for several treated units: groups of the same size}
+}
+
+@article{shephard1990local,
+  title   = {On the Probability of Estimating a Deterministic Component in the
+             Local Level Model},
+  author  = {Shephard, Neil G. and Harvey, Andrew C.},
+  journal = {Journal of Time Series Analysis},
+  volume  = {11}, number = {4}, pages = {339--347}, year = {1990},
+  xnote    = {Pile-up of the local level's signal-to-noise estimate at zero}
+}
+
+@article{cattaneo2025scpi,
+  title   = {{scpi}: Uncertainty Quantification for Synthetic Control Methods},
+  author  = {Cattaneo, Matias D. and Feng, Yingjie and Palomba, Filippo and
+             Titiunik, Roc\'io},
+  journal = {Journal of Statistical Software},
+  volume  = {113}, number = {1}, pages = {1--38}, year = {2025},
+  doi     = {10.18637/jss.v113.i01},
+  xnote    = {Software article for scpi; Python scpi\_pkg 4.0.0 used.
+             Published 2025-07-14 (arXiv 2202.05984); journal details from
+             the JSS article page, per Cattaneo's 2026-12 email}
+}
+
+@article{cattaneo2025staggered,
+  title   = {Uncertainty Quantification in Synthetic Controls with Staggered
+             Treatment Adoption},
+  author  = {Cattaneo, Matias D. and Feng, Yingjie and Palomba, Filippo and
+             Titiunik, Roc\'io},
+  journal = {Review of Economics and Statistics},
+  year    = {2025},
+  note    = {Forthcoming. arXiv:2210.05026},
+  xnote    = {Accepted 2025, in print 2027 (per Cattaneo). Defines the
+             time-averaged unit-specific (TAUS) predictand that scpi's
+             effect="unit" implements; its out-of-sample bound for a time
+             average holds under any serial dependence (Sec. 4.2)}
+}
+
+@misc{favorita,
+  title  = {Store Sales -- Time Series Forecasting (Corporaci\'on Favorita)},
+  author = {{Kaggle}},
+  year   = {2021},
+  howpublished = {\url{https://www.kaggle.com/competitions/store-sales-time-series-forecasting}}
+}
+
+@misc{rossmann,
+  title  = {Rossmann Store Sales},
+  author = {{Kaggle}},
+  year   = {2015},
+  howpublished = {\url{https://www.kaggle.com/competitions/rossmann-store-sales}}
+}
+
+@misc{ctaridership,
+  title  = {{CTA} -- Ridership -- `L' Station Entries -- Daily Totals},
+  author = {{City of Chicago}},
+  year   = {2026},
+  howpublished = {\url{https://data.cityofchicago.org/d/5neh-572f}}
+}
+
+@misc{pudl,
+  title  = {{EIA}-930 hourly balancing authority operations, via the Public
+            Utility Data Liberation project},
+  author = {{Catalyst Cooperative}},
+  year   = {2025},
+  howpublished = {Zenodo record 16262491}
+}
+
+@article{newey1987simple,
+  title   = {A Simple, Positive Semi-Definite, Heteroskedasticity and
+             Autocorrelation Consistent Covariance Matrix},
+  author  = {Newey, Whitney K. and West, Kenneth D.},
+  journal = {Econometrica},
+  volume  = {55}, number = {3}, pages = {703--708}, year = {1987},
+  xnote    = {Verified via Crossref (doi 10.2307/1913610)}
+}
+
+@book{kish1965survey,
+  title     = {Survey Sampling},
+  author    = {Kish, Leslie},
+  publisher = {Wiley}, address = {New York}, year = {1965},
+  xnote      = {Origin of the design effect}
+}

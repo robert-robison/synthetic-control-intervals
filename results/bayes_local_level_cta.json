@@ -1,0 +1,220 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        125
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "cta"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 125,
+        "tag": "cta.part0-125"
+      },
+      "summary": [
+        {
+          "panel": "cta",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 125,
+          "reject_rate": 0.04,
+          "fpr": 0.04,
+          "coverage_of_true": 0.96,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.0015680438433406656,
+          "mean_se": 0.07229519698317156,
+          "mean_ci_width": 0.2865549914269708,
+          "p90_abs_effect_pct": 7.662834810854677,
+          "median_abs_effect_pct": 2.2037889748831385,
+          "runtime_sec": 12313,
+          "mean_smoothing_alpha": 0.24106783412544885,
+          "mean_divergences": 13.92,
+          "pct_att_rhat_ok": 0.952,
+          "median_att_ess": 802.4014502011737
+        }
+      ]
+    },
+    {
+      "reps": [
+        125,
+        250
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "cta"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 125,
+        "rep_stop": 250,
+        "tag": "cta.part125-250"
+      },
+      "summary": [
+        {
+          "panel": "cta",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 125,
+          "reject_rate": 0.04,
+          "fpr": 0.04,
+          "coverage_of_true": 0.96,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.005530582182764109,
+          "mean_se": 0.07365212135228233,
+          "mean_ci_width": 0.2928900972243211,
+          "p90_abs_effect_pct": 8.637439384549726,
+          "median_abs_effect_pct": 2.037392415048924,
+          "runtime_sec": 12203,
+          "mean_smoothing_alpha": 0.2418718286518983,
+          "mean_divergences": 13.12,
+          "pct_att_rhat_ok": 0.976,
+          "median_att_ess": 788.8171367597264
+        }
+      ]
+    },
+    {
+      "reps": [
+        250,
+        375
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "cta"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 250,
+        "rep_stop": 375,
+        "tag": "cta.part250-375"
+      },
+      "summary": [
+        {
+          "panel": "cta",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 125,
+          "reject_rate": 0.056,
+          "fpr": 0.056,
+          "coverage_of_true": 0.944,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.00491183386310374,
+          "mean_se": 0.07086280805816317,
+          "mean_ci_width": 0.2814780451911154,
+          "p90_abs_effect_pct": 8.225901955166295,
+          "median_abs_effect_pct": 2.254911975301168,
+          "runtime_sec": 13021,
+          "mean_smoothing_alpha": 0.23709090461905988,
+          "mean_divergences": 22.144,
+          "pct_att_rhat_ok": 0.96,
+          "median_att_ess": 804.8436070853157
+        }
+      ]
+    },
+    {
+      "reps": [
+        375,
+        500
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "cta"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 375,
+        "rep_stop": 500,
+        "tag": "cta.part375-500"
+      },
+      "summary": [
+        {
+          "panel": "cta",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 125,
+          "reject_rate": 0.096,
+          "fpr": 0.096,
+          "coverage_of_true": 0.904,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.0007879954477097066,
+          "mean_se": 0.07854793114708443,
+          "mean_ci_width": 0.31056065314659415,
+          "p90_abs_effect_pct": 7.278444548629148,
+          "median_abs_effect_pct": 2.2348760812644515,
+          "runtime_sec": 12918,
+          "mean_smoothing_alpha": 0.23723512456076828,
+          "mean_divergences": 15.04,
+          "pct_att_rhat_ok": 0.968,
+          "median_att_ess": 788.8083365075887
+        }
+      ]
+    }
+  ]
+}

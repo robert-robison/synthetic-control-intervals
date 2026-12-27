@@ -1,0 +1,114 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        100
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "cta"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 10000,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 100,
+        "tag": "cta-D28-dall-t1.part0-100"
+      },
+      "summary": [
+        {
+          "panel": "cta",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.06,
+          "fpr": 0.06,
+          "coverage_of_true": 0.94,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.0025111939283681385,
+          "mean_se": 0.060382824587634054,
+          "mean_ci_width": 0.24136050133213474,
+          "p90_abs_effect_pct": 6.273770559783681,
+          "median_abs_effect_pct": 1.9319918690173752,
+          "runtime_sec": 11450,
+          "mean_smoothing_alpha": 0.20244117638066286,
+          "mean_divergences": 8.23,
+          "pct_att_rhat_ok": 0.93,
+          "median_att_ess": 814.3283163292593
+        }
+      ]
+    },
+    {
+      "reps": [
+        100,
+        200
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "cta"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 10000,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 100,
+        "rep_stop": 200,
+        "tag": "cta-D28-dall-t1.part100-200"
+      },
+      "summary": [
+        {
+          "panel": "cta",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.07,
+          "fpr": 0.07,
+          "coverage_of_true": 0.93,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.003851145709086988,
+          "mean_se": 0.08524811270657856,
+          "mean_ci_width": 0.33789329057081646,
+          "p90_abs_effect_pct": 10.53358382063653,
+          "median_abs_effect_pct": 2.7073325416866507,
+          "runtime_sec": 9377,
+          "mean_smoothing_alpha": 0.2536674067885906,
+          "mean_divergences": 6.64,
+          "pct_att_rhat_ok": 0.95,
+          "median_att_ess": 795.8485202462743
+        }
+      ]
+    }
+  ]
+}

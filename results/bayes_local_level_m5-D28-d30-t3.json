@@ -1,0 +1,114 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        100
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "m5"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_treated": 3,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 100,
+        "tag": "m5-D28-d30-t3.part0-100"
+      },
+      "summary": [
+        {
+          "panel": "m5",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.04,
+          "fpr": 0.04,
+          "coverage_of_true": 0.96,
+          "mean_att_true": 0.0,
+          "mean_att_error": -9.653286421161647e-05,
+          "mean_se": 0.07410085692233727,
+          "mean_ci_width": 0.29363322730515873,
+          "p90_abs_effect_pct": 11.479084099315086,
+          "median_abs_effect_pct": 2.7715462561715754,
+          "runtime_sec": 8133,
+          "mean_smoothing_alpha": 0.16321851358485706,
+          "mean_divergences": 2.24,
+          "pct_att_rhat_ok": 1.0,
+          "median_att_ess": 793.3695179283513
+        }
+      ]
+    },
+    {
+      "reps": [
+        100,
+        200
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "m5"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_treated": 3,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 100,
+        "rep_stop": 200,
+        "tag": "m5-D28-d30-t3.part100-200"
+      },
+      "summary": [
+        {
+          "panel": "m5",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.08,
+          "fpr": 0.08,
+          "coverage_of_true": 0.92,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.006696281952856896,
+          "mean_se": 0.07441483592900261,
+          "mean_ci_width": 0.29562501188317003,
+          "p90_abs_effect_pct": 12.486909160919202,
+          "median_abs_effect_pct": 3.8899644384546064,
+          "runtime_sec": 7896,
+          "mean_smoothing_alpha": 0.17933469782614722,
+          "mean_divergences": 1.79,
+          "pct_att_rhat_ok": 1.0,
+          "median_att_ess": 820.1279953150056
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        117
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "eia930"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 117,
+        "tag": "eia930.part0-117"
+      },
+      "summary": [
+        {
+          "panel": "eia930",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 117,
+          "reject_rate": 0.02564102564102564,
+          "fpr": 0.02564102564102564,
+          "coverage_of_true": 0.9743589743589743,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.004307891850659214,
+          "mean_se": 0.10401627838122735,
+          "mean_ci_width": 0.40711274336883935,
+          "p90_abs_effect_pct": 10.788901423994984,
+          "median_abs_effect_pct": 3.0414863504960135,
+          "runtime_sec": 19832,
+          "mean_smoothing_alpha": 0.6883721239097118,
+          "mean_divergences": 110.09401709401709,
+          "pct_att_rhat_ok": 0.9230769230769231,
+          "median_att_ess": 772.687186714965
+        }
+      ]
+    },
+    {
+      "reps": [
+        117,
+        234
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "eia930"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 117,
+        "rep_stop": 234,
+        "tag": "eia930.part117-234"
+      },
+      "summary": [
+        {
+          "panel": "eia930",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 117,
+          "reject_rate": 0.008547008547008548,
+          "fpr": 0.008547008547008548,
+          "coverage_of_true": 0.9914529914529915,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.003299922886940561,
+          "mean_se": 0.09377156432418943,
+          "mean_ci_width": 0.36896809955630444,
+          "p90_abs_effect_pct": 8.259179093083487,
+          "median_abs_effect_pct": 3.360886332677749,
+          "runtime_sec": 20290,
+          "mean_smoothing_alpha": 0.6609968283982574,
+          "mean_divergences": 97.99145299145299,
+          "pct_att_rhat_ok": 0.9401709401709402,
+          "median_att_ess": 761.2587935292858
+        }
+      ]
+    },
+    {
+      "reps": [
+        234,
+        292
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "eia930"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 234,
+        "rep_stop": 292,
+        "tag": "eia930.part234-292"
+      },
+      "summary": [
+        {
+          "panel": "eia930",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 58,
+          "reject_rate": 0.05172413793103448,
+          "fpr": 0.05172413793103448,
+          "coverage_of_true": 0.9482758620689655,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.006950336788466799,
+          "mean_se": 0.10040627711451397,
+          "mean_ci_width": 0.39397226082920983,
+          "p90_abs_effect_pct": 15.948607203316326,
+          "median_abs_effect_pct": 4.076369302256534,
+          "runtime_sec": 6072,
+          "mean_smoothing_alpha": 0.7107551524180098,
+          "mean_divergences": 164.1206896551724,
+          "pct_att_rhat_ok": 0.9482758620689655,
+          "median_att_ess": 770.0367037832154
+        }
+      ]
+    },
+    {
+      "reps": [
+        292,
+        350
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "eia930"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 292,
+        "rep_stop": 350,
+        "tag": "eia930.part292-350"
+      },
+      "summary": [
+        {
+          "panel": "eia930",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 58,
+          "reject_rate": 0.05172413793103448,
+          "fpr": 0.05172413793103448,
+          "coverage_of_true": 0.9482758620689655,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.00778715631006619,
+          "mean_se": 0.09647384203456577,
+          "mean_ci_width": 0.3799554568684773,
+          "p90_abs_effect_pct": 11.564040089680788,
+          "median_abs_effect_pct": 4.930503006348072,
+          "runtime_sec": 6169,
+          "mean_smoothing_alpha": 0.6600007844372785,
+          "mean_divergences": 78.3103448275862,
+          "pct_att_rhat_ok": 0.9137931034482759,
+          "median_att_ess": 759.9685671488787
+        }
+      ]
+    },
+    {
+      "reps": [
+        350,
+        500
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "eia930"
+        ],
+        "no_donors": false,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 350,
+        "rep_stop": null,
+        "tag": "eia930_r350"
+      },
+      "summary": [
+        {
+          "panel": "eia930",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 150,
+          "reject_rate": 0.013333333333333334,
+          "fpr": 0.013333333333333334,
+          "coverage_of_true": 0.9866666666666667,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.0003486132594639459,
+          "mean_se": 0.10282531963341532,
+          "mean_ci_width": 0.4014143195797693,
+          "p90_abs_effect_pct": 9.951611441649575,
+          "median_abs_effect_pct": 2.591675642833812,
+          "runtime_sec": 30371,
+          "mean_smoothing_alpha": 0.7181939098769592,
+          "mean_divergences": 109.73333333333333,
+          "pct_att_rhat_ok": 0.94,
+          "median_att_ess": 758.0333809209143
+        }
+      ]
+    }
+  ]
+}

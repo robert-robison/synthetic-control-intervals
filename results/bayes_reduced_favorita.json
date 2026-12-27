@@ -1,0 +1,40 @@
+{
+  "seed": 20260904,
+  "config": {
+    "arm": "reduced",
+    "panels": [
+      "favorita"
+    ],
+    "no_donors": false,
+    "n_pre": 180,
+    "n_post": 28,
+    "n_donors": 30,
+    "n_reps": 500,
+    "alpha": 0.05,
+    "draws": 400,
+    "tune": 400,
+    "chains": 2,
+    "target_accept": 0.9,
+    "ar_order": 5,
+    "level_prior_scale": 0.1,
+    "seed": 20260904,
+    "tag": "favorita"
+  },
+  "summary": [
+    {
+      "panel": "favorita",
+      "arm": "reduced",
+      "donors": true,
+      "n_reps": 500,
+      "fpr": 0.016,
+      "mean_se": 0.1191638341114996,
+      "mean_ci_width": 0.45874138966220634,
+      "p90_abs_effect_pct": 9.938558667600692,
+      "median_abs_effect_pct": 3.5927066049626175,
+      "runtime_sec": 14581,
+      "mean_divergences": 0.116,
+      "pct_att_rhat_ok": 1.0,
+      "median_att_ess": 614.5314739601222
+    }
+  ]
+}

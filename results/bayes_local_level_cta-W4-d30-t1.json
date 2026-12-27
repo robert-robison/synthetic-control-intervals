@@ -1,0 +1,114 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        100
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "cta@W"
+        ],
+        "no_donors": false,
+        "n_pre": 26,
+        "n_post": 4,
+        "n_donors": 30,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 100,
+        "tag": "cta-W4-d30-t1.part0-100"
+      },
+      "summary": [
+        {
+          "panel": "cta@W",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.08,
+          "fpr": 0.08,
+          "coverage_of_true": 0.92,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.0037112292886863265,
+          "mean_se": 0.0390010684757487,
+          "mean_ci_width": 0.1529771307566193,
+          "p90_abs_effect_pct": 8.702985753127868,
+          "median_abs_effect_pct": 2.3137734665865723,
+          "runtime_sec": 5525,
+          "mean_smoothing_alpha": 0.3121592427382265,
+          "mean_divergences": 15.45,
+          "pct_att_rhat_ok": 0.99,
+          "median_att_ess": 752.7550022703131
+        }
+      ]
+    },
+    {
+      "reps": [
+        100,
+        200
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "cta@W"
+        ],
+        "no_donors": false,
+        "n_pre": 26,
+        "n_post": 4,
+        "n_donors": 30,
+        "n_treated": 1,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 100,
+        "rep_stop": 200,
+        "tag": "cta-W4-d30-t1.part100-200"
+      },
+      "summary": [
+        {
+          "panel": "cta@W",
+          "arm": "local_level",
+          "donors": true,
+          "tau": 0.0,
+          "n_reps": 100,
+          "reject_rate": 0.04,
+          "fpr": 0.04,
+          "coverage_of_true": 0.96,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.003164265421088376,
+          "mean_se": 0.04349242285213811,
+          "mean_ci_width": 0.17239261568123365,
+          "p90_abs_effect_pct": 5.383586095522354,
+          "median_abs_effect_pct": 1.620437549555469,
+          "runtime_sec": 5033,
+          "mean_smoothing_alpha": 0.323151223158372,
+          "mean_divergences": 14.77,
+          "pct_att_rhat_ok": 0.99,
+          "median_att_ess": 772.8540621615405
+        }
+      ]
+    }
+  ]
+}

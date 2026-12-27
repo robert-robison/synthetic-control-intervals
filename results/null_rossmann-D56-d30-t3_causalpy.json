@@ -1,0 +1,142 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        100
+      ],
+      "panel": {
+        "panel": "rossmann",
+        "outcome": "daily_sales",
+        "n_units": 862,
+        "n_periods": 779,
+        "start": "2013-01-02",
+        "end": "2015-07-31",
+        "pct_missing": 0.0,
+        "pct_nonpositive": 0.0
+      },
+      "config": {
+        "n_pre": 180,
+        "n_post": 56,
+        "n_donors": 30,
+        "n_treated": 3,
+        "scale": "log",
+        "tau": 0.0,
+        "effect_shape": "step",
+        "tau_het_sd": 0.0,
+        "n_reps": 500,
+        "alpha": 0.05,
+        "rank_inference": false
+      },
+      "seed": 20260904,
+      "estimator": "causalpy",
+      "fingerprint": {
+        "panel": "rossmann",
+        "n_units": 862,
+        "n_periods": 779,
+        "mean_pairwise_corr": 0.7577585603487411,
+        "pc1_share": 0.7639528551353715,
+        "size_dispersion": 0.31907261886926813,
+        "unit_noise_sd": 0.22377877825426362,
+        "variance_ratio_28": 4.1731249342936065,
+        "pre_gap_ar1": 0.20058709595805155,
+        "post_gap_ar1": 0.1592523945872959,
+        "ar1_whitening": -0.04133470137075565,
+        "tail_ratio_p99_p50": 4.471878093028691,
+        "p90_abs_effect_pct": 5.718948831507025
+      },
+      "summary": {
+        "n_reps": 100,
+        "alpha": 0.05,
+        "fpr_pre_period_se": 0.68,
+        "mean_abs_effect_pct": 2.6770876759427025,
+        "median_abs_effect_pct": 2.1488467993827314,
+        "mean_pre_fit_ratio": 0.2524601005802676,
+        "mean_n_active_donors": 30.0,
+        "mean_se_pct_points": 0.649879283628497,
+        "fpr_ci95": [
+          0.5885706742888257,
+          0.7714293257111744
+        ],
+        "fpr_block_se": 0.0,
+        "fpr_ppc": 0.51,
+        "mean_se_ppc_over_se": 1.6478165635021358,
+        "mcmc_pct_converged": 1.0,
+        "mcmc_mean_divergences": 14.05,
+        "mcmc_median_att_ess": 1725.5238837769948,
+        "fpr_converged_only": 0.68,
+        "fpr_ppc_converged_only": 0.51
+      },
+      "runtime_sec": 3755.1
+    },
+    {
+      "reps": [
+        100,
+        200
+      ],
+      "panel": {
+        "panel": "rossmann",
+        "outcome": "daily_sales",
+        "n_units": 862,
+        "n_periods": 779,
+        "start": "2013-01-02",
+        "end": "2015-07-31",
+        "pct_missing": 0.0,
+        "pct_nonpositive": 0.0
+      },
+      "config": {
+        "n_pre": 180,
+        "n_post": 56,
+        "n_donors": 30,
+        "n_treated": 3,
+        "scale": "log",
+        "tau": 0.0,
+        "effect_shape": "step",
+        "tau_het_sd": 0.0,
+        "n_reps": 500,
+        "alpha": 0.05,
+        "rank_inference": false
+      },
+      "seed": 20260904,
+      "estimator": "causalpy",
+      "fingerprint": {
+        "panel": "rossmann",
+        "n_units": 862,
+        "n_periods": 779,
+        "mean_pairwise_corr": 0.7577585603487411,
+        "pc1_share": 0.7639528551353715,
+        "size_dispersion": 0.31907261886926813,
+        "unit_noise_sd": 0.22377877825426362,
+        "variance_ratio_28": 4.1731249342936065,
+        "pre_gap_ar1": 0.1850312329289405,
+        "post_gap_ar1": 0.14608953344652462,
+        "ar1_whitening": -0.03894169948241588,
+        "tail_ratio_p99_p50": 9.723383556659192,
+        "p90_abs_effect_pct": 5.106547448026232
+      },
+      "summary": {
+        "n_reps": 100,
+        "alpha": 0.05,
+        "fpr_pre_period_se": 0.75,
+        "mean_abs_effect_pct": 2.9165266687309024,
+        "median_abs_effect_pct": 1.7839637513917124,
+        "mean_pre_fit_ratio": 0.24788911894803559,
+        "mean_n_active_donors": 30.0,
+        "mean_se_pct_points": 0.6457101669448773,
+        "fpr_ci95": [
+          0.665129510429125,
+          0.834870489570875
+        ],
+        "fpr_block_se": 0.0,
+        "fpr_ppc": 0.47,
+        "mean_se_ppc_over_se": 1.6359056043966758,
+        "mcmc_pct_converged": 1.0,
+        "mcmc_mean_divergences": 14.39,
+        "mcmc_median_att_ess": 1662.1390027715804,
+        "fpr_converged_only": 0.75,
+        "fpr_ppc_converged_only": 0.47
+      },
+      "runtime_sec": 3630.7
+    }
+  ]
+}

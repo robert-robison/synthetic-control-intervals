@@ -1,0 +1,29 @@
+\begin{tabular}{lccccc}
+\toprule
+Procedure & Favorita & M5 & EIA-930 & CTA & Rossmann \\
+\midrule
+\multicolumn{6}{l}{\emph{Package defaults}} \\
+\quad CausalPy & \textbf{69.0 {\scriptsize $\pm$4.6}} & \textbf{71.2 {\scriptsize $\pm$4.1}} & \textbf{80.4 {\scriptsize $\pm$3.9}} & \textbf{70.8 {\scriptsize $\pm$4.1}} & \textbf{69.2 {\scriptsize $\pm$4.6}} \\
+\quad Matched Markets (TBR) & \textbf{33.4 {\scriptsize $\pm$4.7}} & \textbf{50.2 {\scriptsize $\pm$4.5}} & \textbf{68.0 {\scriptsize $\pm$4.6}} & \textbf{52.8 {\scriptsize $\pm$4.5}} & \textbf{29.2 {\scriptsize $\pm$4.5}} \\
+\quad CausalImpact & \textbf{18.0 {\scriptsize $\pm$3.8}} & \textbf{31.4 {\scriptsize $\pm$4.2}} & \textbf{35.0 {\scriptsize $\pm$4.7}} & \textbf{10.4 {\scriptsize $\pm$2.7}} & \textbf{16.0 {\scriptsize $\pm$3.7}} \\
+\quad GeoLift & \textbf{10.6 {\scriptsize $\pm$3.1}} & \textbf{9.4 {\scriptsize $\pm$2.6}} & \textbf{22.2 {\scriptsize $\pm$4.1}} & \textbf{13.8 {\scriptsize $\pm$3.1}} & \textbf{10.6 {\scriptsize $\pm$3.1}} \\
+\addlinespace
+\multicolumn{6}{l}{\emph{Residual-based corrections}} \\
+\quad Residual SE, iid & \textbf{43.4 {\scriptsize $\pm$5.0}} & \textbf{50.6 {\scriptsize $\pm$4.5}} & \textbf{69.8 {\scriptsize $\pm$4.5}} & \textbf{52.2 {\scriptsize $\pm$4.5}} & \textbf{39.6 {\scriptsize $\pm$4.9}} \\
+\quad Residual SE, HAC & \textbf{30.2 {\scriptsize $\pm$4.6}} & \textbf{35.8 {\scriptsize $\pm$4.3}} & \textbf{40.4 {\scriptsize $\pm$4.8}} & \textbf{33.2 {\scriptsize $\pm$4.2}} & \textbf{27.6 {\scriptsize $\pm$4.5}} \\
+\quad Residual SE, block & \textbf{17.2 {\scriptsize $\pm$3.8}} & \textbf{23.6 {\scriptsize $\pm$3.8}} & \textbf{28.4 {\scriptsize $\pm$4.4}} & \textbf{22.6 {\scriptsize $\pm$3.7}} & \textbf{18.2 {\scriptsize $\pm$3.9}} \\
+\addlinespace
+\multicolumn{6}{l}{\emph{Documented alternatives}} \\
+\quad CausalImpact, \texttt{prior.level.sd = 0.1} & \textit{1.8 {\scriptsize $\pm$1.3}} & \textit{2.2 {\scriptsize $\pm$1.3}} & 5.6 {\scriptsize $\pm$2.3} & \textit{0.8 {\scriptsize $\pm$0.8}} & \textit{0.6 {\scriptsize $\pm$0.8}} \\
+\quad GeoLift, \texttt{conformal\_type = "block"} & 6.4 {\scriptsize $\pm$2.5} & 7.0 {\scriptsize $\pm$2.3} & 7.4 {\scriptsize $\pm$2.6} & 7.2 {\scriptsize $\pm$2.3} & 6.8 {\scriptsize $\pm$2.5} \\
+\addlinespace
+\multicolumn{6}{l}{\emph{Other procedures}} \\
+\quad Local level + donors & 4.6 {\scriptsize $\pm$2.1} & 3.4 {\scriptsize $\pm$1.6} & \textit{2.4 {\scriptsize $\pm$1.5}} & 5.8 {\scriptsize $\pm$2.1} & \textit{3.2 {\scriptsize $\pm$1.8}} \\
+\quad Local level, no donors & 5.6 {\scriptsize $\pm$2.3} & 3.8 {\scriptsize $\pm$1.7} & \textit{2.4 {\scriptsize $\pm$1.5}} & 7.2 {\scriptsize $\pm$2.3} & \textit{0.2 {\scriptsize $\pm$0.4}} \\
+\quad Abadie unit permutation & \textit{3.2 {\scriptsize $\pm$1.8}} & 4.0 {\scriptsize $\pm$1.8} & 3.6 {\scriptsize $\pm$1.8} & \textit{2.2 {\scriptsize $\pm$1.3}} & 3.8 {\scriptsize $\pm$1.9} \\
+\addlinespace
+\multicolumn{6}{l}{\emph{Principled alternatives}} \\
+\quad scpi (Gaussian bounds) & \textit{0.4 {\scriptsize $\pm$0.6}} & \textit{0.8 {\scriptsize $\pm$0.8}} & \textit{2.2 {\scriptsize $\pm$1.4}} & \textit{2.0 {\scriptsize $\pm$1.3}} & \textit{0.8 {\scriptsize $\pm$0.9}} \\
+\quad CWZ $t$-test ($K=3$) & 5.4 {\scriptsize $\pm$2.3} & \textbf{9.0 {\scriptsize $\pm$2.6}} & 4.8 {\scriptsize $\pm$2.1} & 5.0 {\scriptsize $\pm$1.9} & 6.0 {\scriptsize $\pm$2.4} \\
+\bottomrule
+\end{tabular}

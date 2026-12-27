@@ -1,0 +1,12 @@
+\begin{tabular}{llccc}
+\toprule
+Dataset & Procedure & FPR (\%) & pre-registered cluster SE & design-effect SE \\
+\midrule
+CTA & CausalImpact, 0.1 & 0.8 & $\pm$0.8 (conservative) & $\pm$0.8 (conservative) \\
+CTA & GeoLift, block & 7.2 & $\pm$2.1 (over-rejecting) & $\pm$2.3 (calibrated) \\
+CTA & Local level + donors & 5.8 & $\pm$2.4 (calibrated) & $\pm$2.1 (calibrated) \\
+Rossmann & CausalImpact, 0.1 & 0.6 & $\pm$0.6 (conservative) & $\pm$0.8 (conservative) \\
+Rossmann & GeoLift, block & 6.8 & $\pm$3.0 (calibrated) & $\pm$2.5 (calibrated) \\
+Rossmann & Local level + donors & 3.2 & $\pm$1.4 (conservative) & $\pm$1.8 (conservative) \\
+\bottomrule
+\end{tabular}

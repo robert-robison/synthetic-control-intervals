@@ -1,0 +1,142 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        100
+      ],
+      "panel": {
+        "panel": "m5@W",
+        "outcome": "unit_sales",
+        "n_units": 70,
+        "n_periods": 277,
+        "start": "2011-02-06",
+        "end": "2016-05-22",
+        "pct_missing": 0.0,
+        "pct_nonpositive": 0.0
+      },
+      "config": {
+        "n_pre": 26,
+        "n_post": 4,
+        "n_donors": 30,
+        "n_treated": 1,
+        "scale": "log",
+        "tau": 0.0,
+        "effect_shape": "step",
+        "tau_het_sd": 0.0,
+        "n_reps": 500,
+        "alpha": 0.05,
+        "rank_inference": false
+      },
+      "seed": 20260904,
+      "estimator": "causalpy",
+      "fingerprint": {
+        "panel": "m5@W",
+        "n_units": 70,
+        "n_periods": 277,
+        "mean_pairwise_corr": 0.3840154150714864,
+        "pc1_share": 0.4569185725352888,
+        "size_dispersion": 1.2268238116486965,
+        "unit_noise_sd": 0.2813114396564325,
+        "variance_ratio_28": 18.635706816833178,
+        "pre_gap_ar1": 0.2896920938072348,
+        "post_gap_ar1": -0.168406977151914,
+        "ar1_whitening": -0.4580990709591488,
+        "tail_ratio_p99_p50": 42.26079207845675,
+        "p90_abs_effect_pct": 23.431754594152277
+      },
+      "summary": {
+        "n_reps": 100,
+        "alpha": 0.05,
+        "fpr_pre_period_se": 0.68,
+        "mean_abs_effect_pct": 24.438242320121816,
+        "median_abs_effect_pct": 7.89527371705687,
+        "mean_pre_fit_ratio": 1.5285526080402039,
+        "mean_n_active_donors": 30.0,
+        "mean_se_pct_points": 6.032992640935325,
+        "fpr_ci95": [
+          0.5885706742888257,
+          0.7714293257111744
+        ],
+        "fpr_block_se": 0.0,
+        "fpr_ppc": 0.24,
+        "mean_se_ppc_over_se": 2.217604777229694,
+        "mcmc_pct_converged": 1.0,
+        "mcmc_mean_divergences": 19.64,
+        "mcmc_median_att_ess": 1791.5497036235447,
+        "fpr_converged_only": 0.68,
+        "fpr_ppc_converged_only": 0.24
+      },
+      "runtime_sec": 3776.8
+    },
+    {
+      "reps": [
+        100,
+        200
+      ],
+      "panel": {
+        "panel": "m5@W",
+        "outcome": "unit_sales",
+        "n_units": 70,
+        "n_periods": 277,
+        "start": "2011-02-06",
+        "end": "2016-05-22",
+        "pct_missing": 0.0,
+        "pct_nonpositive": 0.0
+      },
+      "config": {
+        "n_pre": 26,
+        "n_post": 4,
+        "n_donors": 30,
+        "n_treated": 1,
+        "scale": "log",
+        "tau": 0.0,
+        "effect_shape": "step",
+        "tau_het_sd": 0.0,
+        "n_reps": 500,
+        "alpha": 0.05,
+        "rank_inference": false
+      },
+      "seed": 20260904,
+      "estimator": "causalpy",
+      "fingerprint": {
+        "panel": "m5@W",
+        "n_units": 70,
+        "n_periods": 277,
+        "mean_pairwise_corr": 0.3840154150714864,
+        "pc1_share": 0.4569185725352888,
+        "size_dispersion": 1.2268238116486965,
+        "unit_noise_sd": 0.2813114396564325,
+        "variance_ratio_28": 18.635706816833178,
+        "pre_gap_ar1": 0.30788109861975793,
+        "post_gap_ar1": -0.17487860119230916,
+        "ar1_whitening": -0.4827596998120671,
+        "tail_ratio_p99_p50": 58.6215468499404,
+        "p90_abs_effect_pct": 45.59522597143761
+      },
+      "summary": {
+        "n_reps": 100,
+        "alpha": 0.05,
+        "fpr_pre_period_se": 0.66,
+        "mean_abs_effect_pct": 28.79306401488705,
+        "median_abs_effect_pct": 8.23326616079407,
+        "mean_pre_fit_ratio": 1.779812648665954,
+        "mean_n_active_donors": 30.0,
+        "mean_se_pct_points": 7.036115500794263,
+        "fpr_ci95": [
+          0.5671530808265562,
+          0.7528469191734438
+        ],
+        "fpr_block_se": 0.0,
+        "fpr_ppc": 0.25,
+        "mean_se_ppc_over_se": 2.245134196952246,
+        "mcmc_pct_converged": 1.0,
+        "mcmc_mean_divergences": 17.56,
+        "mcmc_median_att_ess": 1724.8083459142913,
+        "fpr_converged_only": 0.66,
+        "fpr_ppc_converged_only": 0.25
+      },
+      "runtime_sec": 3268.3
+    }
+  ]
+}

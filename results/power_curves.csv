@@ -1,0 +1,10 @@
+panel,method,fpr_at_zero,mde_50pct_power,mde_80pct_power,power_at_5pct,power_at_10pct,power_at_20pct,power_at_30pct
+favorita,NNLS pre-period SE,0.434,0.02,0.075,0.702,0.852,0.964,0.976
+favorita,permutation (inverted),0.032,0.18,0.405,0.08,0.23,0.554,0.72
+favorita,local level + donors,0.05,0.12,0.225,0.174,0.42,0.75,0.886
+m5,NNLS pre-period SE,0.506,0.0,0.14,0.554,0.712,0.888,0.956
+m5,permutation (inverted),0.04,0.28,,0.05,0.096,0.31,0.532
+m5,local level + donors,0.03,0.24,0.485,0.034,0.116,0.388,0.61
+eia930,NNLS pre-period SE,0.698,0.0,0.045,0.826,0.888,0.95,0.968
+eia930,permutation (inverted),0.036,0.20500000000000002,,0.09,0.234,0.498,0.626
+eia930,local level + donors,0.025714285714285714,0.17500000000000002,0.335,0.04857142857142857,0.17714285714285713,0.5857142857142857,0.76

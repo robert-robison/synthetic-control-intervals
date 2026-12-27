@@ -1,0 +1,220 @@
+{
+  "merged_from_parts": [
+    {
+      "reps": [
+        0,
+        125
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "rossmann"
+        ],
+        "no_donors": true,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 0,
+        "rep_stop": 125,
+        "tag": "rossmann.part0-125"
+      },
+      "summary": [
+        {
+          "panel": "rossmann",
+          "arm": "local_level",
+          "donors": false,
+          "tau": 0.0,
+          "n_reps": 125,
+          "reject_rate": 0.008,
+          "fpr": 0.008,
+          "coverage_of_true": 0.992,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.028570576764694593,
+          "mean_se": 0.36479394854458896,
+          "mean_ci_width": 1.4293039292018874,
+          "p90_abs_effect_pct": 27.95390344182151,
+          "median_abs_effect_pct": 13.170848826974376,
+          "runtime_sec": 4951,
+          "mean_smoothing_alpha": 0.6458425055474482,
+          "mean_divergences": 16.344,
+          "pct_att_rhat_ok": 0.976,
+          "median_att_ess": 784.6764349577771
+        }
+      ]
+    },
+    {
+      "reps": [
+        125,
+        250
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "rossmann"
+        ],
+        "no_donors": true,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 125,
+        "rep_stop": 250,
+        "tag": "rossmann.part125-250"
+      },
+      "summary": [
+        {
+          "panel": "rossmann",
+          "arm": "local_level",
+          "donors": false,
+          "tau": 0.0,
+          "n_reps": 125,
+          "reject_rate": 0.0,
+          "fpr": 0.0,
+          "coverage_of_true": 1.0,
+          "mean_att_true": 0.0,
+          "mean_att_error": 0.017198115491398835,
+          "mean_se": 0.3737083270780946,
+          "mean_ci_width": 1.457595840495799,
+          "p90_abs_effect_pct": 28.639800023017425,
+          "median_abs_effect_pct": 13.571014267230513,
+          "runtime_sec": 4946,
+          "mean_smoothing_alpha": 0.6516650365574326,
+          "mean_divergences": 20.688,
+          "pct_att_rhat_ok": 0.968,
+          "median_att_ess": 769.534036326344
+        }
+      ]
+    },
+    {
+      "reps": [
+        250,
+        375
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "rossmann"
+        ],
+        "no_donors": true,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 250,
+        "rep_stop": 375,
+        "tag": "rossmann.part250-375"
+      },
+      "summary": [
+        {
+          "panel": "rossmann",
+          "arm": "local_level",
+          "donors": false,
+          "tau": 0.0,
+          "n_reps": 125,
+          "reject_rate": 0.0,
+          "fpr": 0.0,
+          "coverage_of_true": 1.0,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.023114732938774214,
+          "mean_se": 0.3515193990324825,
+          "mean_ci_width": 1.3791486250193432,
+          "p90_abs_effect_pct": 28.025069330710043,
+          "median_abs_effect_pct": 13.403012508088697,
+          "runtime_sec": 4750,
+          "mean_smoothing_alpha": 0.6255674753862664,
+          "mean_divergences": 16.928,
+          "pct_att_rhat_ok": 0.952,
+          "median_att_ess": 782.6280737430279
+        }
+      ]
+    },
+    {
+      "reps": [
+        375,
+        500
+      ],
+      "seed": 20260904,
+      "config": {
+        "arm": "local_level",
+        "panels": [
+          "rossmann"
+        ],
+        "no_donors": true,
+        "n_pre": 180,
+        "n_post": 28,
+        "n_donors": 30,
+        "n_reps": 500,
+        "tau": 0.0,
+        "effect_shape": "step",
+        "alpha": 0.05,
+        "draws": 400,
+        "tune": 400,
+        "chains": 2,
+        "target_accept": 0.9,
+        "ar_order": 5,
+        "level_prior_scale": 0.1,
+        "seed": 20260904,
+        "rep_start": 375,
+        "rep_stop": 500,
+        "tag": "rossmann.part375-500"
+      },
+      "summary": [
+        {
+          "panel": "rossmann",
+          "arm": "local_level",
+          "donors": false,
+          "tau": 0.0,
+          "n_reps": 125,
+          "reject_rate": 0.0,
+          "fpr": 0.0,
+          "coverage_of_true": 1.0,
+          "mean_att_true": 0.0,
+          "mean_att_error": -0.005138738991062484,
+          "mean_se": 0.34989600586832004,
+          "mean_ci_width": 1.366179328626823,
+          "p90_abs_effect_pct": 29.867496334338615,
+          "median_abs_effect_pct": 10.581767350337929,
+          "runtime_sec": 4851,
+          "mean_smoothing_alpha": 0.6411379811914079,
+          "mean_divergences": 18.928,
+          "pct_att_rhat_ok": 0.976,
+          "median_att_ess": 780.4887927167705
+        }
+      ]
+    }
+  ]
+}

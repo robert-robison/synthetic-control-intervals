@@ -1,0 +1,51 @@
+{
+  "config": {
+    "panel": "favorita",
+    "n_reps": 100,
+    "durations": [
+      7,
+      14,
+      21,
+      28
+    ],
+    "lift": 0.1
+  },
+  "rows": [
+    {
+      "panel": "favorita",
+      "n_post": 7,
+      "n_reps": 100,
+      "lift": 0.1,
+      "fpr": 0.19,
+      "power": 0.53,
+      "power_over_fpr": 2.7894736842105265
+    },
+    {
+      "panel": "favorita",
+      "n_post": 14,
+      "n_reps": 100,
+      "lift": 0.1,
+      "fpr": 0.2,
+      "power": 0.64,
+      "power_over_fpr": 3.1999999999999997
+    },
+    {
+      "panel": "favorita",
+      "n_post": 21,
+      "n_reps": 100,
+      "lift": 0.1,
+      "fpr": 0.26,
+      "power": 0.73,
+      "power_over_fpr": 2.8076923076923075
+    },
+    {
+      "panel": "favorita",
+      "n_post": 28,
+      "n_reps": 100,
+      "lift": 0.1,
+      "fpr": 0.32,
+      "power": 0.79,
+      "power_over_fpr": 2.46875
+    }
+  ]
+}

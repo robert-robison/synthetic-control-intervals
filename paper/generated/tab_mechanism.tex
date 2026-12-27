@@ -1,0 +1,13 @@
+\begin{tabular}{lcccccc@{\hskip 1.5em}ccc}
+\toprule
+ & \multicolumn{6}{c}{Variance ratio of out-of-sample gap means, block of $k$ days} & \multicolumn{3}{c}{FPR of residual-based SE} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-10}
+Dataset & 1 & 2 & 4 & 7 & 14 & 28 & iid & HAC & block \\
+\midrule
+Favorita & 1.00 & 1.22 & 1.48 & 1.70 & 2.52 & 3.59 & 43.4\% & 30.2\% & 17.2\% \\
+M5 & 1.00 & 1.27 & 1.64 & 2.03 & 2.92 & 3.79 & 50.6\% & 35.8\% & 23.6\% \\
+EIA-930 & 1.00 & 1.69 & 2.71 & 3.83 & 6.37 & 11.19 & 69.8\% & 40.4\% & 28.4\% \\
+CTA & 1.00 & 1.40 & 1.74 & 2.03 & 3.03 & 4.49 & 52.2\% & 33.2\% & 22.6\% \\
+Rossmann & 1.00 & 1.19 & 1.49 & 1.75 & 2.27 & 3.21 & 39.6\% & 27.6\% & 18.2\% \\
+\bottomrule
+\end{tabular}

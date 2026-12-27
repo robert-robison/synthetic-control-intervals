@@ -1,0 +1,101 @@
+[
+  {
+    "panel": "favorita",
+    "method": "NNLS pre-period SE",
+    "fpr_at_zero": 0.434,
+    "mde_50pct_power": 0.02,
+    "mde_80pct_power": 0.075,
+    "power_at_5pct": 0.702,
+    "power_at_10pct": 0.852,
+    "power_at_20pct": 0.964,
+    "power_at_30pct": 0.976
+  },
+  {
+    "panel": "favorita",
+    "method": "permutation (inverted)",
+    "fpr_at_zero": 0.032,
+    "mde_50pct_power": 0.18,
+    "mde_80pct_power": 0.405,
+    "power_at_5pct": 0.08,
+    "power_at_10pct": 0.23,
+    "power_at_20pct": 0.554,
+    "power_at_30pct": 0.72
+  },
+  {
+    "panel": "favorita",
+    "method": "local level + donors",
+    "fpr_at_zero": 0.05,
+    "mde_50pct_power": 0.12,
+    "mde_80pct_power": 0.225,
+    "power_at_5pct": 0.174,
+    "power_at_10pct": 0.42,
+    "power_at_20pct": 0.75,
+    "power_at_30pct": 0.886
+  },
+  {
+    "panel": "m5",
+    "method": "NNLS pre-period SE",
+    "fpr_at_zero": 0.506,
+    "mde_50pct_power": 0.0,
+    "mde_80pct_power": 0.14,
+    "power_at_5pct": 0.554,
+    "power_at_10pct": 0.712,
+    "power_at_20pct": 0.888,
+    "power_at_30pct": 0.956
+  },
+  {
+    "panel": "m5",
+    "method": "permutation (inverted)",
+    "fpr_at_zero": 0.04,
+    "mde_50pct_power": 0.28,
+    "mde_80pct_power": NaN,
+    "power_at_5pct": 0.05,
+    "power_at_10pct": 0.096,
+    "power_at_20pct": 0.31,
+    "power_at_30pct": 0.532
+  },
+  {
+    "panel": "m5",
+    "method": "local level + donors",
+    "fpr_at_zero": 0.03,
+    "mde_50pct_power": 0.24,
+    "mde_80pct_power": 0.485,
+    "power_at_5pct": 0.034,
+    "power_at_10pct": 0.116,
+    "power_at_20pct": 0.388,
+    "power_at_30pct": 0.61
+  },
+  {
+    "panel": "eia930",
+    "method": "NNLS pre-period SE",
+    "fpr_at_zero": 0.698,
+    "mde_50pct_power": 0.0,
+    "mde_80pct_power": 0.045,
+    "power_at_5pct": 0.826,
+    "power_at_10pct": 0.888,
+    "power_at_20pct": 0.95,
+    "power_at_30pct": 0.968
+  },
+  {
+    "panel": "eia930",
+    "method": "permutation (inverted)",
+    "fpr_at_zero": 0.036,
+    "mde_50pct_power": 0.20500000000000002,
+    "mde_80pct_power": NaN,
+    "power_at_5pct": 0.09,
+    "power_at_10pct": 0.234,
+    "power_at_20pct": 0.498,
+    "power_at_30pct": 0.626
+  },
+  {
+    "panel": "eia930",
+    "method": "local level + donors",
+    "fpr_at_zero": 0.025714285714285714,
+    "mde_50pct_power": 0.17500000000000002,
+    "mde_80pct_power": 0.335,
+    "power_at_5pct": 0.04857142857142857,
+    "power_at_10pct": 0.17714285714285713,
+    "power_at_20pct": 0.5857142857142857,
+    "power_at_30pct": 0.76
+  }
+]
